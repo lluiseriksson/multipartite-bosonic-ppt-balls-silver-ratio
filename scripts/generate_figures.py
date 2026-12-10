@@ -128,7 +128,7 @@ def make_fig2() -> None:
 
     ax1.axhline(5.0, color="#222222", ls="--", lw=1.4, label=r"2-mode cat ceiling $J_{\mathrm{cat}}(3,1) = 5$")
     ax1.set_title(r"(a) Universal Quartic Condensate Peaks at $k=3$ ($\times$: $\ker B$ point $w_0$)")
-    ax1.set_xlabel(r"Rational condensate parameter $w = u\sqrt{2}$")
+    ax1.set_xlabel(r"Rational condensate parameter $w$")
     ax1.set_ylabel(r"Frobenius–trace ratio $J_{3,d}(w)$")
     ax1.set_xlim(-2.25, -0.05)
     ax1.set_ylim(2.2, 6.75)

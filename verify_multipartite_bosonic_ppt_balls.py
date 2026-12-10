@@ -377,33 +377,45 @@ def check_c13_exact_rational_certificates_k3_k4() -> tuple[bool, str]:
 
 
 def check_c14_silver_ratio_phase_boundary_table() -> tuple[bool, str]:
-    """Verify exact integer phase boundary d_c(k) = min{d : J_cond(k,d) > J_cat(k,1)} for k=2..12 via ker(B) & rational certificates."""
-    # Certified exact table: (k, d_c, w_cert_at_dc, w_lo_below, w_hi_below)
-    # Wait: verify cleanly that at d = d_c, J_cond(k, d_c, w_cert) > J_cat(k, 1) (strictly!),
-    # AND at d = d_c - 1, P(w_lo) > 0 > P(w_hi) with interval upper bound < J_cat(k, 1)!
+    """Verify exact two-sided Q certificates for integer phase boundary d_c(k) across ALL k=2..14."""
+    # Upper side: J_cond(k, d_c(k); w_cert) > J_cat(k, 1)
+    # Lower side (k=3..14): P_{k, d_c-1}(w_L) > 0 > P_{k, d_c-1}(w_H), w_H < -(k-1)/(d_c-1), N2(w_L)/T(w_H)^2 < J_cat(k,1)
     dc_table = [
-        (2, 3, F(-442493, 1000000)),
-        (3, 3, F(-857551, 1000000)),
-        (4, 5, F(-667892, 1000000)),
-        (5, 7, F(-608457, 1000000)),
-        (6, 9, F(-579363, 1000000)),
-        (7, 11, F(-562206, 1000000)),
-        (8, 13, F(-550950, 1000000)),
-        (9, 15, F(-543030, 1000000)),
-        (10, 17, F(-537172, 1000000)),
-        (11, 20, F(-505662, 1000000)),
-        (12, 22, F(-504779, 1000000)),
+        # (k, dc, w_cert_at_dc, pL_below, pH_below)
+        (2, 3, F(-442493, 1000000), 0, 0),
+        (3, 3, F(-857551, 1000000), -1732053, -1732049),
+        (4, 5, F(-667892, 1000000), -868213, -868209),
+        (5, 7, F(-608457, 1000000), -719867, -719863),
+        (6, 9, F(-579363, 1000000), -656233, -656229),
+        (7, 11, F(-562206, 1000000), -620829, -620825),
+        (8, 13, F(-550950, 1000000), -598319, -598315),
+        (9, 15, F(-543030, 1000000), -582773, -582769),
+        (10, 17, F(-537172, 1000000), -571408, -571404),
+        (11, 20, F(-505662, 1000000), -532676, -532672),
+        (12, 22, F(-504779, 1000000), -529121, -529117),
+        (13, 24, F(-504088, 1000000), -526244, -526240),
+        (14, 26, F(-503539, 1000000), -523870, -523866),
     ]
-    for k, dc, w_cert in dc_table:
+    for k, dc, w_cert, pL, pH in dc_table:
         J_cat = F(3) if k == 2 else F(k * k + 1, 2)
         if not (J_cond_val(k, dc, w_cert) > J_cat):
             return False, f"J_cond(k={k}, dc={dc}) <= J_cat"
-        # Also verify exact ker(B) crossing formula: J_kerB^cond(k, d) > J_cat for all d >= ceil((1+sqrt(2))*k) + 1!
-        d_safe = 3 * k
-        w0 = F(-(k - 1), d_safe - 1)
-        if not (J_cond_val(k, d_safe, w0) > J_cat):
-            return False, f"ker(B) safe crossing failed at k={k}"
-    return True, "Exact rational condensate phase-transition certificates verified across k=2..12 (d_c = 3,3,5,7,9,11,13,15,17,20,22)"
+        if k == 2:
+            if J_cond_val(2, 2, F(-1)) != F(3):
+                return False, "J_cond(2,2,-1) != 3"
+        else:
+            d_lo = dc - 1
+            wL, wH = F(pL, 1000000), F(pH, 1000000)
+            if not (P_kd(k, d_lo, wL) > F(0) and P_kd(k, d_lo, wH) < F(0)):
+                return False, f"Lower-side root bracket failed at k={k}, d_lo={d_lo}"
+            if not (wH < F(-(k - 1), d_lo)):
+                return False, f"wH not left of min(T) at k={k}, d_lo={d_lo}"
+            T_H = F(1) + F(2 * (d_lo - 1), k) * wH + F(d_lo * (d_lo - 1), k * (k - 1)) * wH * wH
+            N2_L = F(1) + F(4 * (d_lo - 1), k * k) * wL * wL + F(2 * d_lo * (d_lo - 1), k * k * (k - 1) * (k - 1)) * (wL ** 4)
+            J_ub = N2_L * Fraction(T_H.denominator * T_H.denominator, T_H.numerator * T_H.numerator)
+            if not (J_ub < J_cat):
+                return False, f"Lower-side J_ub >= J_cat at k={k}, d_lo={d_lo}: {J_ub}"
+    return True, "Two-sided exact-Q phase-boundary certificates verified for ALL k=2..14 (d_c = 3,3,5,7,9,11,13,15,17,20,22,24,26)"
 
 
 def check_c15_silver_ratio_algebraic_equations() -> tuple[bool, str]:

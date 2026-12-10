@@ -62,16 +62,16 @@ Second, combining the universal minimal eigenvalue $\lambda_{\min} = \binom{k}{r
 \[
   R_{\mathrm{PPT}}\!\bigl(\mathcal{D}(\Sym^k(\C^d));\, r\bigr) \;=\; \frac{1}{\binom{k}{r}\,D_{k,d}}\Bigl(1 + O\!\Bigl(\frac{r(k-r)}{d}\Bigr)\Bigr) \qquad (d \to \infty).
 \]
-Third, for $1 \mid (k-1)$ cuts, the one-parameter $\mathrm{O}(d-1)$-invariant condensate $\ket{\psi_{k,d}(w)} = \ket{0}\ket{0^{k-1}} + \frac{w}{\sqrt{k-1}}\sum_{i=1}^{d-1}\ket{i}\ket{D_{k-1,\{0^{k-2}i\}}}$ yields a Fock-diagonal operator $X_S$ governed by the universal zero-quadratic quartic law
+Third, for $1 \mid (k-1)$ cuts, the one-parameter $\mathrm{O}(d-1)$-invariant condensate $\ket{\psi_{k,d}(w)} = \ket{0}\ket{0^{k-1}} + \frac{w}{\sqrt{k-1}}\sum_{i=1}^{d-1}\ket{i}\ket{0^{k-2}i}$ yields a Fock-diagonal operator $X_S$ governed by the universal zero-quadratic quartic law
 \[
   P_{k,d}(w) \;:=\; 2d(d-1)w^4 - 2d(dk - d - 2k + 1)w^3 - k(k-1)(dk - 2k + 2)w - k^2(k-1)^2 \;=\; 0,
 \]
-which factors at $k = 2$ into $2(w-1)(d(d-1)w^3 + 2dw^2 + 2dw + 2)$, strictly escapes $\ker(B)$ for all $(d, k) \neq (2, 2)$, guarantees strict positivity $\rho_* > 0$ analytically for all $d, k \ge 2$, and matches unconstrained global BFGS to $10^{-10}$.
-Fourth, comparing the $\mathrm{O}(d-1)$ condensate against the $2$-mode cat ceiling $J_{\mathrm{cat}}(k, 1) = \frac{k^2+1}{2}$ uncovers a sharp first-order phase transition in the $(k, d)$ plane governed by the Silver Ratio $\delta_S = 1 + \sqrt{2}$:
+which factors at $k = 2$ into $2(w-1)(d(d-1)w^3 + 2dw^2 + 2dw + 2)$, strictly escapes $\ker(B)$ for all $(d, k) \neq (2, 2)$, guarantees strict positivity $\rho_* > 0$ analytically for all $d, k \ge 2$, and matches unconstrained global BFGS to $10^{-8}$ on tested cases.
+Fourth, comparing the $\mathrm{O}(d-1)$ condensate against the $2$-mode cat family $J_{\mathrm{cat}}(k, 1) = \frac{k^2+1}{2}$ ($k \ge 3$; $3$ at $k = 2$) uncovers a sharp first-order witness phase transition in the $(k, d)$ plane governed by the Silver Ratio $\delta_S = 1 + \sqrt{2}$:
 \[
   d_c^*(k) \;=\; (1 + \sqrt{2})\,k \;-\; (5 + 3\sqrt{2}) \;+\; O(k^{-1}),
 \]
-separating rank-$2$ cat dominance ($d < d_c^*(k)$) from rank-$d$ condensate dominance ($d > d_c^*(k)$, saturating $J \to k^2$ as $d \to \infty$).
+separating rank-$2$ cat dominance ($d < d_c^*(k)$) from rank-$d$ condensate dominance ($d > d_c^*(k)$, saturating $J \to k^2$ as $d \to \infty$), while full-space global optimality of this two-phase envelope remains open.
 All algebraic cores are certified across five independent layers, including $16$ AST-pure exact-$\Q/\Z$ checks, $36$ zero-import constructive Lean~4.36.0 theorems ($0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}), and $25$ adversarial \texttt{pytest} tests.
 \end{abstract}
 
@@ -126,7 +126,7 @@ Introduce the standard bosonic annihilation operators $a_i^{(A)}$ on $\mathcal{F
       \label{eq:pascal-pieri-spec}
       \operatorname{spec}\!\bigl(P_{\Sym^k(\C^d)}^{T_A}\bigr) \;=\; \left\{\; \lambda_j = \frac{\binom{k+d-1}{j}}{\binom{k}{r}} \;\;\text{with multiplicity}\;\; \mu_j(d,k,r) \;:\; j = 0, 1, \dots, r \;\right\},
     \end{equation}
-    where $\mu_j(d,k,r) = \dim V_{(k-r-j,\,0,\dots,0,\,-(r-j))} = \frac{k+d-1-2j}{d-1}\binom{k-r-j+d-2}{d-2}\binom{r-j+d-2}{d-2}$. In particular, $\lambda_{\min}(P_{\Sym^k(\C^d)}^{T_A}) = \binom{k}{r}^{-1}$ on the minimal eigenspace $\ker(D) \cong V_{(k-r,\,0,\dots,0,\,-r)}$.
+    where $\mu_j(d,k,r) = \dim V_{(k-r-j,\,0,\dots,0,\,-(r-j))} = \frac{k+d-1-2j}{d-1}\binom{k-r-j+d-2}{d-2}\binom{r-j+d-2}{d-2}$ (with $d - 2$ middle zeros, i.e., the two-entry tuple $(k-r-j, -(r-j))$ at $d = 2$). In particular, $\lambda_{\min}(P_{\Sym^k(\C^d)}^{T_A}) = \binom{k}{r}^{-1}$ on the minimal eigenspace $\ker(D) \cong V_{(k-r,\,0,\dots,0,\,-r)}$.
     \item \textbf{Second-quantization splitting at $r = 1$:} For $r = 1$ ($1 \mid (k-1)$), $P_{\Sym^k(\C^d)}^{T_1} = \frac{1}{k}(I + B^\dagger B)$, where $B\colon \C^d \otimes \Sym^{k-1}(\C^d) \to \Sym^{k-2}(\C^d)$ acts by $B(\sum_i \ket{i}\ket{u_i}) = \sum_i a_i \ket{u_i}$ and obeys $B B^\dagger = (k + d - 2)\,I_{\Sym^{k-2}(\C^d)}$. Moreover, for any $\ket{\psi} = \sum_{i=0}^{d-1} \ket{i}\ket{u_i}$,
     \begin{equation}
       \label{eq:XS-second-quant}
@@ -152,17 +152,17 @@ Introduce the standard bosonic annihilation operators $a_i^{(A)}$ on $\mathcal{F
     \bra{\boldsymbol{\alpha}', \boldsymbol{\beta}'}\sum_{m=0}^r \frac{1}{(m!)^2}(D^\dagger)^m D^m\ket{\boldsymbol{\alpha}, \boldsymbol{\beta}}
     \;=\; \delta_{\boldsymbol{\alpha}'+\boldsymbol{\beta},\,\boldsymbol{\alpha}+\boldsymbol{\beta}'}\,\prod_{i=0}^{d-1} \sum_{p_i} \frac{\sqrt{\alpha_i!\,\beta_i!\,\alpha'_i!\,\beta'_i!}}{(\alpha_i - p_i)!\,(\alpha'_i - p_i)!\,p_i!\,(\beta_i - \alpha_i + p_i)!},
   \]
-  where $p_i = \alpha_i - u_i = \alpha'_i - v_i$ and $\beta_i - u_i = \beta'_i - v_i = \beta_i - \alpha_i + p_i$ (using $\alpha'_i + \beta_i = \alpha_i + \beta'_i$). Pulling out $\sqrt{\frac{\alpha'_i!\,\beta_i!}{\alpha_i!\,\beta'_i!}}$, the inner sum over $p_i$ is precisely Chu--Vandermonde:
+  where $p_i = \alpha_i - u_i = \alpha'_i - v_i$ ranges over $\max(0, \alpha_i - \beta_i) \le p_i \le \min(\alpha_i, \alpha'_i)$ and $\beta_i - u_i = \beta'_i - v_i = \beta_i - \alpha_i + p_i$ (using $\alpha'_i + \beta_i = \alpha_i + \beta'_i$). Pulling out $\sqrt{\frac{\alpha'_i!\,\beta_i!}{\alpha_i!\,\beta'_i!}}$, the inner sum over $p_i$ is precisely Chu--Vandermonde:
   \[
-    \sum_{p_i} \binom{\alpha_i}{p_i}\binom{\beta'_i}{\beta_i - \alpha_i + p_i} \;=\; \binom{\alpha_i + \beta'_i}{\beta_i} \;=\; \frac{(\alpha_i + \beta'_i)!}{\beta_i!\,\alpha'_i!},
+    \sum_{p_i = \max(0,\,\alpha_i-\beta_i)}^{\min(\alpha_i,\,\alpha'_i)} \binom{\alpha_i}{p_i}\binom{\beta'_i}{\beta_i - \alpha_i + p_i} \;=\; \binom{\alpha_i + \beta'_i}{\beta_i} \;=\; \frac{(\alpha_i + \beta'_i)!}{\beta_i!\,\alpha'_i!},
   \]
   which multiplies $\sqrt{\frac{\alpha'_i!\,\beta_i!}{\alpha_i!\,\beta'_i!}}$ to yield $\frac{(\alpha_i + \beta'_i)!}{\sqrt{\alpha_i!\,\beta_i!\,\alpha'_i!\,\beta'_i!}}$ identically in every mode $i$, proving \eqref{eq:su11-PTA}.
 
-  \emph{Part (2).} Under the twisted $\mathrm{SU}(d)$ action $\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}$, the Pieri rule gives the multiplicity-free decomposition $\overline{\Sym^r(\C^d)} \otimes \Sym^{k-r}(\C^d) \cong \bigoplus_{j=0}^r V_{(k-r-j,\,0,\dots,0,\,-(r-j))}$, whose Weyl dimension is $\dim V_{(p,0,\dots,0,-q)} = \frac{p+q+d-1}{d-1}\binom{p+d-2}{d-2}\binom{q+d-2}{d-2}$ \cite{FultonHarris1991}. Because $D^\dagger$ is $\mathrm{SU}(d)$-invariant and injective on $\Sym^{r-j} \otimes \Sym^{k-r-j}$ (since $[D, D^\dagger] = H > 0$), each isotypic block equals $(D^\dagger)^j \ker(D|_{r-j,\,k-r-j})$. Pick any nonzero $v_0 \in \ker(D|_{r-j,\,k-r-j})$; then $H v_0 = H_0 v_0$ with $H_0 = (r-j) + (k-r-j) + d = k - 2j + d$. By induction on $p \ge 1$,
+  \emph{Part (2).} Under the twisted $\mathrm{SU}(d)$ action $\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}$ (cf.\ mixed Schur--Weyl duality and partially transposed Brauer algebras \cite{Koike1989,Studzinski2013}), the Pieri rule gives the multiplicity-free decomposition $\overline{\Sym^r(\C^d)} \otimes \Sym^{k-r}(\C^d) \cong \bigoplus_{j=0}^r V_{(k-r-j,\,0,\dots,0,\,-(r-j))}$, whose Weyl dimension is $\dim V_{(p,0,\dots,0,-q)} = \frac{p+q+d-1}{d-1}\binom{p+d-2}{d-2}\binom{q+d-2}{d-2}$ \cite{FultonHarris1991}. Because $D^\dagger$ is $\mathrm{SU}(d)$-invariant and injective on $\Sym^{r-j} \otimes \Sym^{k-r-j}$ (since $[D, D^\dagger] = H > 0$), each isotypic block equals $(D^\dagger)^j \ker(D|_{r-j,\,k-r-j})$. Pick any nonzero $v_0 \in \ker(D|_{r-j,\,k-r-j})$; then $H v_0 = H_0 v_0$ with $H_0 = (r-j) + (k-r-j) + d = k - 2j + d$. By induction on $p \ge 1$,
   \[
     \bigl[D, (D^\dagger)^p\bigr]v_0 \;=\; \sum_{s=0}^{p-1} (D^\dagger)^{p-1-s} H (D^\dagger)^s v_0 \;=\; \Bigl(\sum_{s=0}^{p-1} (H_0 + 2s)\Bigr)(D^\dagger)^{p-1} v_0 \;=\; p(H_0 + p - 1)(D^\dagger)^{p-1} v_0.
   \]
-  Iterating $m$ times ($0 \le m \le j$) yields
+  Since $D v_0 = 0$, repeated application gives $D^m (D^\dagger)^j v_0 = 0$ for all $m > j$, while for every $0 \le m \le j$,
   \[
     (D^\dagger)^m D^m (D^\dagger)^j v_0 \;=\; \frac{j!}{(j-m)!}\frac{(H_0 + j - 1)!}{(H_0 + j - m - 1)!}\,(D^\dagger)^j v_0 \;=\; (m!)^2 \binom{j}{m}\binom{k - j + d - 1}{m}\,(D^\dagger)^j v_0,
   \]
@@ -178,7 +178,7 @@ Introduce the standard bosonic annihilation operators $a_i^{(A)}$ on $\mathcal{F
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_pascal_pieri_and_sandwich.png}
-  \caption{\textbf{(a)} Exact universal Pascal--Pieri spectrum $\lambda_j = \binom{d+3}{j}/\binom{4}{2}$ of $P_{\Sym^4(\C^d)}^{T_A}$ ($2 \mid 2$ cut) across $d = 2, 3, 4, 5$ with Weyl multiplicities (Theorem~\ref{thm:su11-pascal}). \textbf{(b)} Tightening of the unconditional two-sided sandwich ratio $R_{\mathrm{ub}}/R_{\mathrm{lb}} \to 1$ as $d \to \infty$ for $1 \mid (k-1)$ cuts ($k = 2,\dots,5$), bounded universally below $\sqrt{2}$ (Theorem~\ref{thm:sandwich-asymptotics}).}
+  \caption{\textbf{(a)} Exact universal Pascal--Pieri spectrum $\lambda_j = \binom{d+3}{j}/\binom{4}{2}$ of $P_{\Sym^4(\C^d)}^{T_A}$ ($2 \mid 2$ cut) across $d = 2, 3, 4, 5$ with Weyl multiplicities (Theorem~\ref{thm:su11-pascal}). \textbf{(b)} Tightening of the two-sided sandwich ratio $R_{\mathrm{ub}}/R_{\mathrm{lb}} \to 1$ as $d \to \infty$ for $1 \mid (k-1)$ cuts ($k = 2,\dots,5$, using $R_{\mathrm{ub}} = \min(R_{\mathrm{cat}}, R_{\mathrm{cond}})$), bounded universally below $\sqrt{2}$ (Theorems~\ref{thm:sandwich-asymptotics}--\ref{thm:silver-ratio}).}
   \label{fig:pascal-sandwich}
 \end{figure}
 
@@ -267,7 +267,7 @@ For $r = 1$ ($1 \mid (k-1)$ cuts), unconstrained complex optimization on $\C^d \
       P_{k,d}(w) \;:=\; 2d(d-1)w^4 - 2d(dk - d - 2k + 1)w^3 - k(k-1)(dk - 2k + 2)w - k^2(k-1)^2.
     \end{equation}
     At $k = 2$, $P_{2,d}(w)$ factors identically as $2(w - 1)\bigl(d(d-1)w^3 + 2dw^2 + 2dw + 2\bigr)$, recovering the exact full-space $2$-boson cubic law of \cite{Eriksson2026FullBosonFermion}.
-    \item \textbf{Unique negative global maximizer, strict $\ker(B)$ escape, and universal positivity $\rho_* > 0$:} For every $d \ge 2$ and $k \ge 2$, $P_{k,d}(-t)$ is strictly increasing on $t \in [0, \infty)$ with a unique negative root $w_*(k, d) < 0$ maximizing $J_{\mathrm{cond}}(k, d; w)$ over $\R$. Moreover, at the unique $\ker(B)$ point $w_0 := -\frac{k-1}{d-1}$ (where $B\ket{\psi_{k,d}(w_0)} = 0$),
+    \item \textbf{Unique negative global maximizer, strict $\ker(B)$ escape, and universal positivity $\rho_* > 0$:} For every real $d \ge 2$ and integer $k \ge 2$, $P_{k,d}(-t)$ is strictly increasing on $t \in [0, \infty)$ with a unique negative root $w_*(k, d) < 0$ maximizing $J_{\mathrm{cond}}(k, d; w)$ over $\R$. Moreover, at the unique $\ker(B)$ point $w_0 := -\frac{k-1}{d-1}$ (where $B\ket{\psi_{k,d}(w_0)} = 0$),
     \begin{equation}
       \label{eq:kerB-escape}
       P_{k,d}\!\Bigl(-\frac{k-1}{d-1}\Bigr) \;=\; \frac{(k-1)^2}{(d-1)^3}\bigl(d^2 k^2 - 2d^2 k + 2d^2 - 2dk - k^2 + 2k\bigr) \;\ge\; 0,
@@ -291,11 +291,22 @@ For $r = 1$ ($1 \mid (k-1)$ cuts), unconstrained complex optimization on $\C^d \
 
   \emph{Part (2).} Quotient-rule differentiation of \eqref{eq:J-cond-formula} yields \eqref{eq:dJ-quartic}--\eqref{eq:Pkd} directly (notice the $w^2$ term cancels identically!). Substituting $k = 2$ into \eqref{eq:Pkd} gives $2d(d-1)w^4 - 2d(d-3)w^3 - 4(d-1)w - 4 = 2(w-1)(d(d-1)w^3 + 2dw^2 + 2dw + 2)$.
 
-  \emph{Part (3).} First note that for any $w > 0$, flipping $w \mapsto -w$ preserves the numerator of \eqref{eq:J-cond-formula} while strictly decreasing its strictly positive denominator $T(w) = \frac{1}{k(k-1)}[d(d-1)w^2 + 2(d-1)(k-1)w + k(k-1)] > 0$ (whose discriminant $4(d-1)(k-1)^2((d-1) - d k/(k-1)) = -4(d-1)(k-1)(d+k-1) < 0$), so any global maximizer satisfies $w < 0$. Setting $t = -w \ge 0$,
+  \emph{Part (3).} Define the scaled trace and Frobenius-norm functions
+  \begin{align*}
+    T(w) &\;:=\; \frac{d(d-1)w^2 + 2(d-1)(k-1)w + k(k-1)}{k(k-1)}, \\
+    N_2(w) &\;:=\; \frac{2d(d-1)w^4 + 4(d-1)(k-1)^2 w^2 + k^2(k-1)^2}{k^2(k-1)^2},
+  \end{align*}
+  so that $J_{\mathrm{cond}}(k, d; w) = N_2(w) / T(w)^2$. First note that $k(k-1)T(w)$ has strictly negative discriminant $4(d-1)^2(k-1)^2 - 4d(d-1)k(k-1) = -4(d-1)(k-1)(d+k-1) < 0$, so $T(w) > 0$ everywhere on $\R$; flipping $w \mapsto -w$ for $w > 0$ preserves $N_2$ while strictly decreasing $T$, so any global maximizer satisfies $w < 0$. Setting $t = -w \ge 0$,
   \[
-    P_{k,d}(-t) \;=\; 2d(d-1)t^4 + 2d(dk - d - 2k + 1)t^3 + k(k-1)(dk - 2k + 2)t - k^2(k-1)^2.
+    P_{k,d}(-t) \;=\; 2d(d-1)t^4 + 2d\bigl((d-2)k - (d-1)\bigr)t^3 + k(k-1)\bigl((d-2)k + 2\bigr)t - k^2(k-1)^2.
   \]
-  For $d \ge 3$ and $k \ge 2$, we have $2d(d-1) > 0$, $dk - d - 2k + 1 = (d-2)(k-1) - 1 \ge 0$, and $dk - 2k + 2 = (d-2)k + 2 \ge 2 > 0$, so $P_{k,d}(-t)$ is strictly increasing on $[0, \infty)$. For $d = 2$, $P_{k,2}(-t) = 4t^4 - 4t^3 + 2k(k-1)t - k^2(k-1)^2$ has derivative $16t^3 - 12t^2 + 2k(k-1) = 4t^2(4t-3) + 2k(k-1)$, whose minimum on $[0, \infty)$ occurs at $t = \frac{1}{2}$ with value $2k(k-1) - 1 \ge 3 > 0$. Thus for every $d, k \ge 2$, $P_{k,d}(-t)$ rises strictly from $-k^2(k-1)^2 < 0$ at $t = 0$ to $+\infty$, giving a unique negative root $w_*(k, d) < 0$ where $\partial_w J_{\mathrm{cond}}$ changes sign from $+$ to $-$ (global maximum).
+  For any real $d \ge 2$ and integer $k \ge 2$, if $(d-2)k - (d-1) \ge 0$ (which holds for all $d \ge 3$), every $t$-term has a nonnegative coefficient (with $t^4, t > 0$), so $P_{k,d}(-t)$ is strictly increasing on $[0, \infty)$. If $(d-2)k - (d-1) < 0$ (forcing $d \in [2, 3)$ and $(d-2)k - (d-1) \ge -(d-1)$), then
+  \begin{align*}
+    \frac{d}{dt} P_{k,d}(-t)
+    &\;\ge\; 8d(d-1)t^3 - 6d(d-1)t^2 + k(k-1)\bigl((d-2)k + 2\bigr) \\
+    &\;=\; 2d(d-1)t^2(4t - 3) + k(k-1)\bigl((d-2)k + 2\bigr),
+  \end{align*}
+  whose minimum on $[0, \infty)$ occurs at $t = \frac{1}{2}$ with value $-\frac{1}{2}d(d-1) + k(k-1)((d-2)k+2) > -3 + 4 = 1 > 0$. Thus for every real $d \ge 2$ and integer $k \ge 2$, $P_{k,d}(-t)$ rises strictly from $-k^2(k-1)^2 < 0$ at $t = 0$ to $+\infty$, giving a unique negative root $w_*(k, d) < 0$ where $\partial_w J_{\mathrm{cond}}$ changes sign from $+$ to $-$ (global maximum).
 
   At $w_0 = -\frac{k-1}{d-1}$, $B\ket{\psi_{k,d}(w_0)} = (\sqrt{k-1} + (d-1)\frac{w_0}{\sqrt{k-1}})\ket{0^{k-2}} = 0$, and substituting $w = w_0$ into \eqref{eq:Pkd} gives \eqref{eq:kerB-escape}. Writing $x = d - 2 \ge 0$ and $y = k - 2 \ge 0$, the polynomial factor expands with strictly positive coefficients:
   \[
@@ -373,29 +384,30 @@ Table~\ref{tab:condensate-1k} reveals a crisp phase competition across the $(k, 
   \]
   If $s \ge 3$, then $\frac{s^2}{(s+1)^2} - \frac{1}{2} \ge \frac{9}{16} - \frac{1}{2} = \frac{1}{16}$, so $k^2(\frac{s^2}{(s+1)^2} - \frac{1}{2}) \ge \frac{9}{16} > \frac{1}{2}$ already for $k \ge 3$. If $1 + \sqrt{2} \le s < 3$, then $\frac{s^2}{(s+1)^2} - \frac{1}{2} \ge 0$ and $\frac{4(k-1)s}{(s+1)^2} \ge 8\cdot\frac{3}{16} = \frac{3}{2} > \frac{1}{2}$ (since $s/(s+1)^2$ decreases on $s \ge 1$). Thus $J_{\ker B}^{\mathrm{cond}}(k, d) > \frac{k^2+1}{2}$ holds unconditionally for every $k \ge 3$ and every $d \ge (1+\sqrt{2})(k-1)+1$. Monotonicity of $d \mapsto \sup_{\|\psi\|=1} J_{d,k,r}(\psi)$ follows immediately from extending any unit witness on $\C^d$ by zeros to $\C^{d+1}$.
 
-  \emph{Part (2).} Set $\varepsilon := k^{-1} \to 0^+$ and parametrize $d = \alpha k + \beta$ and $w = -t$ with $\alpha > 0$, $\beta \in \R$, and $t = t_0 + t_1 \varepsilon + O(\varepsilon^2)$. Dividing $P_{k,d}(-t) = 0$ by $k^4$ gives
+  \emph{Part (2).} We first establish a uniform subcritical upper bound ruling out solutions below the Silver-Ratio neighborhood. For every real $d \ge 2$ and integer $k \ge 2$, the quadratic $T(-t) = 1 - \frac{2(d-1)t}{k} + \frac{d(d-1)t^2}{k(k-1)}$ attains its global minimum on $\R$ at $t_{\min} = \frac{k-1}{d}$ with exact value $T_{\min}(k, d) = \frac{d + k - 1}{dk}$. Since $0 < t_* = -w_*(k, d) \le \frac{k-1}{d-1}$ (Theorem~\ref{thm:quartic-law}(3)),
   \[
-    \bigl(\alpha t_0 - 1\bigr) \;+\; \varepsilon\Bigl(\alpha t_1 + (\beta - \alpha - 2)t_0 + 2\alpha^2 t_0^3 + 2\Bigr) \;+\; O(\varepsilon^2) \;=\; 0.
+    N_2(-t_*) \;\le\; 1 + \frac{4(k-1)^2}{(d-1)k^2} + \frac{2d(k-1)^2}{(d-1)^3 k^2} \;\le\; 1 + \frac{4}{d-1} + \frac{4}{(d-1)^2} \;=\; \Bigl(\frac{d+1}{d-1}\Bigr)^2,
   \]
-  At $O(1)$ this forces $t_0 = \alpha^{-1}$, and substituting $t_0 = \alpha^{-1}$ into the $O(\varepsilon)$ term gives
+  yielding the unconditional upper bound
+  \begin{equation}
+    \label{eq:subcritical-ub}
+    J_{\mathrm{cond}}^*(k, d) \;\le\; \Bigl(\frac{d+1}{d-1}\Bigr)^2 \frac{d^2 k^2}{(d + k - 1)^2} \qquad (\forall\, d \ge 2,\; k \ge 2).
+  \end{equation}
+  Fix any sufficiently small $\eta \in (0, 1)$. For $2 \le d \le \sqrt{k}$, \eqref{eq:subcritical-ub} gives $J_{\mathrm{cond}}^*(k, d) \le 9k < \frac{k^2+1}{2}$ for all $k \ge 19$. For $\sqrt{k} \le d \le (\delta_S - \eta)k$, we have $(\frac{d+1}{d-1})^2 = 1 + O(k^{-1/2})$ and $\frac{d}{d+k-1} \le \frac{\delta_S - \eta}{\delta_S - \eta + 1} + O(k^{-1})$, which lies strictly below $\frac{\delta_S}{\delta_S + 1} = \frac{1}{\sqrt{2}}$ by a positive constant depending only on $\eta$, so $J_{\mathrm{cond}}^*(k, d) < \frac{k^2+1}{2}$ uniformly on $[2, (\delta_S - \eta)k]$ for all sufficiently large $k$. Meanwhile, Part~(1) already proves $J_{\mathrm{cond}}^*(k, d) > \frac{k^2+1}{2}$ for all $d \ge \delta_S(k-1) + 1$.
+
+  It remains to analyze the window $|d/k - \delta_S| \le \eta$. Set $\varepsilon := k^{-1} \to 0^+$, fix any constant $\beta \in \R$, and write $d = \alpha k + \beta$ and $w = -t$ with $\alpha \in [\delta_S - \eta, \delta_S + \eta]$. Dividing $P_{k,d}(-t) = 0$ by $k^4$ gives a smooth polynomial equation $G(\alpha, \varepsilon, t) = 0$ in $(\alpha, \varepsilon, t)$:
   \[
-    \alpha t_1 + \frac{\beta - \alpha - 2}{\alpha} + \frac{2}{\alpha} + 2 \;=\; 0 \;\implies\; t_1 \;=\; -\frac{\alpha + \beta}{\alpha^2}.
+    G(\alpha, \varepsilon, t) \;=\; \bigl(\alpha t - 1\bigr) \;+\; \varepsilon\Bigl((\beta - \alpha - 2)t + 2\alpha^2 t^3 + 2\Bigr) \;+\; O(\varepsilon^2) \;=\; 0.
   \]
-  Because $\partial_{t_0}(\alpha t_0 - 1) = \alpha > 0$, the implicit function theorem guarantees a smooth unique branch $t(\varepsilon) = \frac{1}{\alpha} - \frac{\alpha + \beta}{\alpha^2}\varepsilon + O(\varepsilon^2)$ for all sufficiently small $\varepsilon > 0$. Substituting $d = \alpha k + \beta$ and $w = -t(\varepsilon)$ into $J_{\mathrm{cond}}(k, d; w) / k^2$ yields the exact two-term expansion
+  At $\varepsilon = 0$, $G(\alpha, 0, \alpha^{-1}) = 0$ and $\partial_t G(\alpha, 0, \alpha^{-1}) = \alpha > 0$, so by the implicit function theorem there is a unique smooth branch $t(\alpha, \varepsilon) = \frac{1}{\alpha} - \frac{\alpha + \beta}{\alpha^2}\varepsilon + O(\varepsilon^2)$ on $[\delta_S - \eta, \delta_S + \eta] \times [0, \varepsilon_0]$. Substituting $d = \alpha k + \beta$ and $w = -t(\alpha, \varepsilon)$ into $J_{\mathrm{cond}}(k, d; w) / k^2$ yields a smooth expansion in $(\alpha, \varepsilon)$:
   \begin{equation}
     \label{eq:J-two-term}
     \frac{J_{\mathrm{cond}}^*(k, \alpha k + \beta)}{k^2}
-    \;=\; \frac{\alpha^2}{(\alpha + 1)^2} \;+\; \frac{2\alpha(3\alpha + \beta + 2)}{(\alpha + 1)^3}\,k^{-1} \;+\; O(k^{-2}).
+    \;=\; \frac{\alpha^2}{(\alpha + 1)^2} \;+\; \frac{2\alpha(3\alpha + \beta + 2)}{(\alpha + 1)^3}\,\varepsilon \;+\; O(\varepsilon^2).
   \end{equation}
-  Setting \eqref{eq:J-two-term} equal to $J_{\mathrm{cat}}(k, 1)/k^2 = \frac{1}{2} + \frac{1}{2}k^{-2}$ determines $\alpha$ and $\beta$ uniquely:
-  \[
-    \frac{\alpha^2}{(\alpha + 1)^2} \;=\; \frac{1}{2} \;\Longleftrightarrow\; \alpha \;=\; 1 + \sqrt{2} \;=\; \delta_S,
-    \qquad
-    3\alpha + \beta + 2 \;=\; 0 \;\Longleftrightarrow\; \beta \;=\; -(3\delta_S + 2) \;=\; -(5 + 3\sqrt{2}).
-  \]
-  Since $\partial_\alpha\bigl(\frac{\alpha^2}{(\alpha+1)^2}\bigr) = \frac{2\alpha}{(\alpha+1)^3} > 0$, the implicit function theorem yields the unique critical curve $d_c^*(k) = \delta_S k - (5 + 3\sqrt{2}) + O(k^{-1})$ and $w_*(k, d_c^*(k)) = -\delta_S^{-1} + O(k^{-1}) = -(\sqrt{2} - 1) + O(k^{-1})$.
+  Fixing $\beta := -(5 + 3\sqrt{2})$ (so $3\delta_S + \beta + 2 = 0$), the equation $H(\alpha, \varepsilon) := J_{\mathrm{cond}}^*(k, \alpha k + \beta)/k^2 - (\frac{1}{2} + \frac{1}{2}\varepsilon^2) = 0$ satisfies $H(\delta_S, 0) = 0$, $\partial_\varepsilon H(\delta_S, 0) = 0$, and $\partial_\alpha H(\delta_S, 0) = \frac{2\delta_S}{(\delta_S + 1)^3} > 0$. By the implicit function theorem (choosing $\eta$ small enough that $\partial_\alpha H > 0$ on $[\delta_S - \eta, \delta_S + \eta] \times [0, \varepsilon_0]$), $H(\alpha, \varepsilon) = 0$ has a unique solution $\alpha(\varepsilon) = \delta_S + O(\varepsilon^2)$, establishing global uniqueness of $d_c^*(k) = \delta_S k - (5 + 3\sqrt{2}) + O(k^{-1})$ on $(2, \infty)$ and $w_*(k, d_c^*(k)) = -\delta_S^{-1} + O(k^{-1}) = -(\sqrt{2} - 1) + O(k^{-1})$.
 
-  \emph{Part (3).} Each integer boundary $d_c(k)$ in Table~\ref{tab:silver-boundary} is certified over $\Q$ by verifying $J_{\mathrm{cond}}(k, d_c(k); w_{\mathrm{cert}}) > J_{\mathrm{cat}}(k, 1)$ at a rational witness $w_{\mathrm{cert}}$, while at $(4, 4)$ the rational bracket $P_{4,4}(-0.868212) > 0 > P_{4,4}(-0.868210)$ together with the monotonicity of $T$ and $N_2$ on $[-0.868212, -0.868210]$ (strictly left of the minimum of $T$ at $w = -\frac{3}{4}$) certifies $J_{\mathrm{cond}}^*(4, 4) \le N_2(-0.868212) / T(-0.868210)^2 < \frac{17}{2}$.
+  \emph{Part (3).} Across all $k = 2,\dots,14$, each integer threshold $d_c(k)$ in Table~\ref{tab:silver-boundary} is certified on both sides over $\Q$ (Layer~1, check \texttt{C14}): at $d = d_c(k)$, explicit rational evaluation yields $J_{\mathrm{cond}}(k, d_c(k); w_{\mathrm{cert}}) > J_{\mathrm{cat}}(k, 1)$; at $d_{\mathrm{lo}} = d_c(k) - 1$ ($k = 3,\dots,14$; while $J_{\mathrm{cond}}^*(2,2) = 3 = J_{\mathrm{cat}}(2,1)$ is exact), a rational root bracket $[w_L, w_H]$ satisfying $P_{k,d_{\mathrm{lo}}}(w_L) > 0 > P_{k,d_{\mathrm{lo}}}(w_H)$ and $w_H < -\frac{k-1}{d_{\mathrm{lo}}}$ (strictly left of the minimum of $T$, where both $N_2$ and $T$ decrease on $w < 0$) rigorously certifies $J_{\mathrm{cond}}^*(k, d_{\mathrm{lo}}) \le N_2(w_L) / T(w_H)^2 < J_{\mathrm{cat}}(k, 1)$. In particular, for $(4, 4) \to (4, 5)$, $w_*(4,4) \in (-0.868212, -0.868210)$ and $w_*(4,5) \in (-0.667893, -0.667891)$ are also machine-checked in Lean~4.36.0 (\texttt{t35}--\texttt{t36}).
 \end{proof}
 
 \begin{figure}[t]
