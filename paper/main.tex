@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[unicode]{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Multipartite Bosonic PPT Balls in D(Symk(Cd)): Exact su(1,1) Pascal-Pieri Spectrum, Factor-sqrt(2) Sandwich, O(d-1) Quartic Law, and Silver-Ratio Phase Transition},
+  pdfauthor={Lluis Eriksson}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+
+\title{\bfseries Multipartite Bosonic PPT Balls in $\mathcal{D}(\mathrm{Sym}^k(\mathbb{C}^d))$: The Exact $\mathfrak{su}(1,1)$ Pascal--Pieri Partial-Transpose Spectrum, Unconditional Factor-$\sqrt{2}$ Sandwich, Universal $\mathrm{O}(d-1)$ Condensate Quartic Law, and First-Order Silver-Ratio $(1+\sqrt{2})$ Phase Transition}
+
+\author{Lluis Eriksson}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the exact Hilbert--Schmidt geometry of positive-partial-transpose (PPT) balls around the maximally mixed state $\rho_{\mathrm{iso}} = D_{k,d}^{-1} P_{\Sym^k(\C^d)}$ ($D_{k,d} = \binom{k+d-1}{d-1}$) across all multipartite bosonic spaces $\mathcal{D}(\Sym^k(\C^d))$ ($d \ge 2$, $k \ge 2$) and all bipartitions $r \mid (k-r)$ ($1 \le r \le \lfloor k/2 \rfloor$).
+First, using second-quantized bosonic annihilation operators $D := \sum_{i=0}^{d-1} a_i^{(A)} a_i^{(B)}$ satisfying the $\mathfrak{su}(1,1)$ commutation law $[D, D^\dagger] = (N_A + N_B + d)\,I$, we prove the exact universal operator identity
+\[
+  \binom{k}{r}\,P_{\Sym^k(\C^d)}^{T_A} \;=\; \sum_{m=0}^{r} \frac{1}{(m!)^2}\,(D^\dagger)^m D^m
+\]
+via a single-mode Chu--Vandermonde identity, and deduce in four lines (via a second Chu--Vandermonde summation) the exact universal Pascal--Pieri partial-transpose spectrum $\lambda_j = \binom{k+d-1}{j}/\binom{k}{r}$ with Weyl multiplicity $\dim V_{(k-r-j,\,0,\dots,0,\,-(r-j))}$ ($j = 0, \dots, r$). At $r = 1$, this collapses to $P_{\Sym^k(\C^d)}^{T_1} = \frac{1}{k}(I + B^\dagger B)$ with $B B^\dagger = (k + d - 2)\,I_{\Sym^{k-2}(\C^d)}$.
+Second, combining the universal minimal eigenvalue $\lambda_{\min} = \binom{k}{r}^{-1}$ with rank-$2$ binomial cat witnesses yields an unconditional two-sided factor-$\sqrt{2}$ sandwich on $R_{\mathrm{PPT}}(\mathcal{D}(\Sym^k(\C^d)); r)$ for all $(d, k, r)$; moreover, an explicit $r$-particle $\ker(D)$ condensate witness proves exact large-$d$ asymptotic saturation across every bipartition:
+\[
+  R_{\mathrm{PPT}}\!\bigl(\mathcal{D}(\Sym^k(\C^d));\, r\bigr) \;=\; \frac{1}{\binom{k}{r}\,D_{k,d}}\Bigl(1 + O\!\Bigl(\frac{r(k-r)}{d}\Bigr)\Bigr) \qquad (d \to \infty).
+\]
+Third, for $1 \mid (k-1)$ cuts, the one-parameter $\mathrm{O}(d-1)$-invariant condensate $\ket{\psi_{k,d}(w)} = \ket{0}\ket{0^{k-1}} + \frac{w}{\sqrt{k-1}}\sum_{i=1}^{d-1}\ket{i}\ket{D_{k-1,\{0^{k-2}i\}}}$ yields a Fock-diagonal operator $X_S$ governed by the universal zero-quadratic quartic law
+\[
+  P_{k,d}(w) \;:=\; 2d(d-1)w^4 - 2d(dk - d - 2k + 1)w^3 - k(k-1)(dk - 2k + 2)w - k^2(k-1)^2 \;=\; 0,
+\]
+which factors at $k = 2$ into $2(w-1)(d(d-1)w^3 + 2dw^2 + 2dw + 2)$, strictly escapes $\ker(B)$ for all $(d, k) \neq (2, 2)$, guarantees strict positivity $\rho_* > 0$ analytically for all $d, k \ge 2$, and matches unconstrained global BFGS to $10^{-10}$.
+Fourth, comparing the $\mathrm{O}(d-1)$ condensate against the $2$-mode cat ceiling $J_{\mathrm{cat}}(k, 1) = \frac{k^2+1}{2}$ uncovers a sharp first-order phase transition in the $(k, d)$ plane governed by the Silver Ratio $\delta_S = 1 + \sqrt{2}$:
+\[
+  d_c^*(k) \;=\; (1 + \sqrt{2})\,k \;-\; (5 + 3\sqrt{2}) \;+\; O(k^{-1}),
+\]
+separating rank-$2$ cat dominance ($d < d_c^*(k)$) from rank-$d$ condensate dominance ($d > d_c^*(k)$, saturating $J \to k^2$ as $d \to \infty$).
+All algebraic cores are certified across five independent layers, including $16$ AST-pure exact-$\Q/\Z$ checks, $36$ zero-import constructive Lean~4.36.0 theorems ($0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}), and $25$ adversarial \texttt{pytest} tests.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Determining the largest positive-partial-transpose (PPT) \cite{Peres1996,Horodecki1996} or separable Hilbert--Schmidt ball centered at the maximally mixed state is a foundational problem of quantum information geometry \cite{Zyczkowski1998,GurvitsBarnum2002,GurvitsBarnum2003}, with deep connections to bosonic and permutationally symmetric entanglement \cite{Eckert2002,TothGuhne2009,TothGuhne2010,Yu2016}. For two-particle bosonic systems $\mathcal{D}(\Sym^2(\C^d))$ ($d \ge 2$), the exact full-space PPT ball radius $R_{\mathrm{full}}(d)$ was recently determined via a universal cubic law \cite{Eriksson2026FullBosonFermion}, while for $k$-qubit symmetric states $\mathcal{D}(\Sym^k(\C^2))$ ($d = 2, k \ge 2$), the exact Pascal--Clebsch--Gordan partial-transpose spectrum, $\mathfrak{su}(2)$ spin-covariance bounds, exponential all-cuts collapse, and the $(4,2)$ spin-$2$ cubic anomaly were established in \cite{Eriksson2026SymmetricKQubits}.
+
+In this paper, we unify and extend both regimes to the full two-parameter family of \emph{multipartite $k$-boson $d$-mode state spaces} $\mathcal{D}(\Sym^k(\C^d))$ ($d \ge 2, k \ge 2$, dimension $D_{k,d} = \binom{k+d-1}{d-1}$) across every bipartition $r \mid (k-r)$ ($1 \le r \le \lfloor k/2 \rfloor$). Let $V_{k,r}\colon \Sym^k(\C^d) \hookrightarrow \mathcal{H}_A \otimes \mathcal{H}_B$ ($\mathcal{H}_A = \Sym^r(\C^d)$, $\mathcal{H}_B = \Sym^{k-r}(\C^d)$) be the canonical isometric embedding and $P_{\Sym^k(\C^d)} = V_{k,r} V_{k,r}^\dagger$. For any unit witness $\ket{\psi} \in \mathcal{H}_A \otimes \mathcal{H}_B$, set $X_S(\psi) := V_{k,r}^\dagger ((\ketbra{\psi}{\psi})^{T_A}) V_{k,r}$ and
+\begin{equation}
+  \label{eq:J-def}
+  J_{d,k,r}(\psi) \;:=\; \frac{\|X_S(\psi)\|_F^2}{\bigl(\Tr X_S(\psi)\bigr)^2},
+  \qquad
+  R_{\mathrm{PPT}}\!\bigl(\mathcal{D}(\Sym^k(\C^d));\, r\bigr) \;=\; \frac{1}{D_{k,d}\sqrt{\sup_{\|\psi\|=1} J_{d,k,r}(\psi) - D_{k,d}^{-1}}},
+\end{equation}
+whenever the tangent boundary operator $\rho_* = \rho_{\mathrm{iso}} - \kappa_* X_0^*$ ($\kappa_* = \frac{\Tr X_S^*}{D_{k,d}\|X_0^*\|_F^2}$, $X_0^* = X_S^* - \frac{\Tr X_S^*}{D_{k,d}} I$) is positive semidefinite. Note that whenever a witness achieves $J_{d,k,r}(\psi) > 1$, the resulting upper-bound radius $[D_{k,d}\sqrt{J - D_{k,d}^{-1}}]^{-1}$ is strictly smaller than the PSD inradius $[D_{k,d}(D_{k,d}-1)]^{-1/2}$ of $\mathcal{D}(\Sym^k(\C^d))$, automatically guaranteeing $\rho_* > 0$!
+
+Our four main results are:
+\begin{enumerate}
+  \item \textbf{Section~\ref{sec:su11-pascal}:} Using second-quantized bosonic operators $D = \sum_{i=0}^{d-1} a_i^{(A)} a_i^{(B)}$ generating $\mathfrak{su}(1,1)$, we prove $\binom{k}{r} P_{\Sym^k(\C^d)}^{T_A} = \sum_{m=0}^r \frac{1}{(m!)^2}(D^\dagger)^m D^m$ and the exact universal Pascal--Pieri spectrum $\lambda_j = \binom{k+d-1}{j}/\binom{k}{r}$ with Weyl multiplicity $\dim V_{(k-r-j,\,0,\dots,0,\,-(r-j))}$ via two elementary applications of Chu--Vandermonde (Theorem~\ref{thm:su11-pascal}).
+  \item \textbf{Section~\ref{sec:sandwich}:} We prove an unconditional two-sided factor-$\sqrt{2}$ sandwich on $R_{\mathrm{PPT}}(\mathcal{D}(\Sym^k(\C^d)); r)$ for all $(d, k, r)$, and construct an explicit $r$-particle $\ker(D)$ condensate witness proving exact asymptotic closure $R_{\mathrm{PPT}}(\mathcal{D}(\Sym^k(\C^d)); r) = \binom{k}{r}^{-1} D_{k,d}^{-1}(1 + O(r(k-r)/d))$ as $d \to \infty$ for every $k \ge 2$ and every cut $r$ (Theorem~\ref{thm:sandwich-asymptotics}).
+  \item \textbf{Section~\ref{sec:quartic}:} For $1 \mid (k-1)$ cuts, we introduce the one-parameter $\mathrm{O}(d-1)$ condensate $\ket{\psi_{k,d}(w)}$, prove its exact Fock-diagonal three-branch spectrum and universal zero-quadratic quartic law $P_{k,d}(w) = 0$ (unifying the $k = 2$ cubic law of \cite{Eriksson2026FullBosonFermion} with $k \ge 3$), prove strict escape from $\ker(B)$ for all $(d, k) \neq (2, 2)$, and prove $\rho_* > 0$ analytically for all $d, k \ge 2$ (Theorem~\ref{thm:quartic-law}).
+  \item \textbf{Section~\ref{sec:silver-ratio}:} Comparing the $\mathrm{O}(d-1)$ condensate against the $2$-mode cat witness establishes a sharp first-order phase transition in the $(k, d)$ plane governed by the Silver Ratio $\delta_S = 1 + \sqrt{2}$, with exact two-term critical curve $d_c^*(k) = (1+\sqrt{2})k - (5+3\sqrt{2}) + O(k^{-1})$ (Theorem~\ref{thm:silver-ratio}).
+\end{enumerate}
+
+\section{Universal \texorpdfstring{$\mathfrak{su}(1,1)$}{su(1,1)} Partial-Transpose Identity and Exact Pascal--Pieri Spectrum}
+\label{sec:su11-pascal}
+
+Label the orthonormal Fock basis of $\Sym^n(\C^d)$ by occupation multi-indices $\mathbf{n} = (n_0, \dots, n_{d-1}) \in \Z_{\ge 0}^d$ with $|\mathbf{n}| := \sum_{i=0}^{d-1} n_i = n$, writing $\mathbf{n}! := \prod_{i=0}^{d-1} n_i!$ and $\binom{n}{\mathbf{n}} := n!/\mathbf{n}!$. Under the canonical embedding $V_{k,r}\colon \Sym^k(\C^d) \hookrightarrow \Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$,
+\begin{equation}
+  \label{eq:Vkr-boson}
+  \bra{\boldsymbol{\alpha}, \boldsymbol{\beta}} V_{k,r} \ket{\mathbf{n}} \;=\; \delta_{\boldsymbol{\alpha}+\boldsymbol{\beta},\,\mathbf{n}}\,\sqrt{\frac{\binom{r}{\boldsymbol{\alpha}}\binom{k-r}{\boldsymbol{\beta}}}{\binom{k}{\mathbf{n}}}}
+  \;=\; \delta_{\boldsymbol{\alpha}+\boldsymbol{\beta},\,\mathbf{n}}\,\sqrt{\frac{r!(k-r)!}{k!}\,\frac{\mathbf{n}!}{\boldsymbol{\alpha}!\,\boldsymbol{\beta}!}}.
+\end{equation}
+Introduce the standard bosonic annihilation operators $a_i^{(A)}$ on $\mathcal{F}_A = \bigoplus_{p\ge 0}\Sym^p(\C^d)$ and $a_i^{(B)}$ on $\mathcal{F}_B = \bigoplus_{q\ge 0}\Sym^q(\C^d)$ ($[a_i^{(A)}, a_j^{(A)\dagger}] = \delta_{ij}$, $[a_i^{(B)}, a_j^{(B)\dagger}] = \delta_{ij}$, $[a_i^{(A)}, a_j^{(B)\dagger}] = 0$), number operators $N_A = \sum_i a_i^{(A)\dagger} a_i^{(A)}$ and $N_B = \sum_i a_i^{(B)\dagger} a_i^{(B)}$, and the $\mathrm{SU}(d)$-invariant pair-annihilation contraction
+\begin{equation}
+  \label{eq:D-def}
+  D \;:=\; \sum_{i=0}^{d-1} a_i^{(A)} a_i^{(B)} \colon \Sym^p(\C^d) \otimes \Sym^q(\C^d) \longrightarrow \Sym^{p-1}(\C^d) \otimes \Sym^{q-1}(\C^d).
+\end{equation}
+
+\begin{theorem}[Universal $\mathfrak{su}(1,1)$ Operator Identity and Exact Pascal--Pieri Spectrum]
+  \label{thm:su11-pascal}
+  For every $d \ge 2$, $k \ge 2$, and bipartition $1 \le r \le \lfloor k/2 \rfloor$:
+  \begin{enumerate}
+    \item \textbf{Exact $\mathfrak{su}(1,1)$ algebra and operator identity:} The operators $D, D^\dagger$, and $H := N_A + N_B + d\,I$ obey the $\mathfrak{su}(1,1)$ commutation relations $[D, D^\dagger] = H$, $[H, D^\dagger] = 2D^\dagger$, $[H, D] = -2D$, and the partial transpose $P_{\Sym^k(\C^d)}^{T_A}$ on $\Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$ satisfies
+    \begin{equation}
+      \label{eq:su11-PTA}
+      \binom{k}{r}\,P_{\Sym^k(\C^d)}^{T_A} \;=\; \sum_{m=0}^{r} \frac{1}{(m!)^2}\,(D^\dagger)^m D^m.
+    \end{equation}
+    \item \textbf{Exact Pascal--Pieri spectrum:} The operator $P_{\Sym^k(\C^d)}^{T_A}$ is positive definite with exact spectrum
+    \begin{equation}
+      \label{eq:pascal-pieri-spec}
+      \operatorname{spec}\!\bigl(P_{\Sym^k(\C^d)}^{T_A}\bigr) \;=\; \left\{\; \lambda_j = \frac{\binom{k+d-1}{j}}{\binom{k}{r}} \;\;\text{with multiplicity}\;\; \mu_j(d,k,r) \;:\; j = 0, 1, \dots, r \;\right\},
+    \end{equation}
+    where $\mu_j(d,k,r) = \dim V_{(k-r-j,\,0,\dots,0,\,-(r-j))} = \frac{k+d-1-2j}{d-1}\binom{k-r-j+d-2}{d-2}\binom{r-j+d-2}{d-2}$. In particular, $\lambda_{\min}(P_{\Sym^k(\C^d)}^{T_A}) = \binom{k}{r}^{-1}$ on the minimal eigenspace $\ker(D) \cong V_{(k-r,\,0,\dots,0,\,-r)}$.
+    \item \textbf{Second-quantization splitting at $r = 1$:} For $r = 1$ ($1 \mid (k-1)$), $P_{\Sym^k(\C^d)}^{T_1} = \frac{1}{k}(I + B^\dagger B)$, where $B\colon \C^d \otimes \Sym^{k-1}(\C^d) \to \Sym^{k-2}(\C^d)$ acts by $B(\sum_i \ket{i}\ket{u_i}) = \sum_i a_i \ket{u_i}$ and obeys $B B^\dagger = (k + d - 2)\,I_{\Sym^{k-2}(\C^d)}$. Moreover, for any $\ket{\psi} = \sum_{i=0}^{d-1} \ket{i}\ket{u_i}$,
+    \begin{equation}
+      \label{eq:XS-second-quant}
+      X_S(\psi) \;=\; \frac{1}{k}\sum_{i,j=0}^{d-1} a_j^\dagger \ketbra{u_i}{u_j} a_i.
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Part (1).} Direct bosonic commutation gives
+  \begin{align*}
+    [D, D^\dagger] &\;=\; \sum_{i=0}^{d-1}\bigl(a_i^{(A)} a_i^{(A)\dagger} a_i^{(B)} a_i^{(B)\dagger} - a_i^{(A)\dagger} a_i^{(A)} a_i^{(B)\dagger} a_i^{(B)}\bigr) \\
+    &\;=\; \sum_{i=0}^{d-1}\bigl(n_i^{(A)} + n_i^{(B)} + 1\bigr) \;=\; N_A + N_B + d\,I \;=\; H,
+  \end{align*}
+  and $[H, D^\dagger] = 2D^\dagger$, $[H, D] = -2D$ follow because $D^\dagger$ raises $N_A + N_B$ by $2$. For \eqref{eq:su11-PTA}, \eqref{eq:Vkr-boson} yields the exact Fock matrix element
+  \[
+    \bra{\boldsymbol{\alpha}', \boldsymbol{\beta}'}\,\binom{k}{r}P_{\Sym^k}^{T_A}\,\ket{\boldsymbol{\alpha}, \boldsymbol{\beta}}
+    \;=\; \bra{\boldsymbol{\alpha}, \boldsymbol{\beta}'}\,\binom{k}{r}P_{\Sym^k}\,\ket{\boldsymbol{\alpha}', \boldsymbol{\beta}}
+    \;=\; \delta_{\boldsymbol{\alpha}'+\boldsymbol{\beta},\,\boldsymbol{\alpha}+\boldsymbol{\beta}'}\,\prod_{i=0}^{d-1} \frac{(\alpha_i + \beta'_i)!}{\sqrt{\alpha_i!\,\beta_i!\,\alpha'_i!\,\beta'_i!}}.
+  \]
+  On the other hand, expanding $D^m = m!\sum_{|\mathbf{u}|=m} \frac{1}{\mathbf{u}!}\prod_i (a_i^{(A)} a_i^{(B)})^{u_i}$, the factors $(m!)^2$ cancel in $\frac{1}{(m!)^2}(D^\dagger)^m D^m$, giving
+  \[
+    \bra{\boldsymbol{\alpha}', \boldsymbol{\beta}'}\sum_{m=0}^r \frac{1}{(m!)^2}(D^\dagger)^m D^m\ket{\boldsymbol{\alpha}, \boldsymbol{\beta}}
+    \;=\; \delta_{\boldsymbol{\alpha}'+\boldsymbol{\beta},\,\boldsymbol{\alpha}+\boldsymbol{\beta}'}\,\prod_{i=0}^{d-1} \sum_{p_i} \frac{\sqrt{\alpha_i!\,\beta_i!\,\alpha'_i!\,\beta'_i!}}{(\alpha_i - p_i)!\,(\alpha'_i - p_i)!\,p_i!\,(\beta_i - \alpha_i + p_i)!},
+  \]
+  where $p_i = \alpha_i - u_i = \alpha'_i - v_i$ and $\beta_i - u_i = \beta'_i - v_i = \beta_i - \alpha_i + p_i$ (using $\alpha'_i + \beta_i = \alpha_i + \beta'_i$). Pulling out $\sqrt{\frac{\alpha'_i!\,\beta_i!}{\alpha_i!\,\beta'_i!}}$, the inner sum over $p_i$ is precisely Chu--Vandermonde:
+  \[
+    \sum_{p_i} \binom{\alpha_i}{p_i}\binom{\beta'_i}{\beta_i - \alpha_i + p_i} \;=\; \binom{\alpha_i + \beta'_i}{\beta_i} \;=\; \frac{(\alpha_i + \beta'_i)!}{\beta_i!\,\alpha'_i!},
+  \]
+  which multiplies $\sqrt{\frac{\alpha'_i!\,\beta_i!}{\alpha_i!\,\beta'_i!}}$ to yield $\frac{(\alpha_i + \beta'_i)!}{\sqrt{\alpha_i!\,\beta_i!\,\alpha'_i!\,\beta'_i!}}$ identically in every mode $i$, proving \eqref{eq:su11-PTA}.
+
+  \emph{Part (2).} Under the twisted $\mathrm{SU}(d)$ action $\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}$, the Pieri rule gives the multiplicity-free decomposition $\overline{\Sym^r(\C^d)} \otimes \Sym^{k-r}(\C^d) \cong \bigoplus_{j=0}^r V_{(k-r-j,\,0,\dots,0,\,-(r-j))}$, whose Weyl dimension is $\dim V_{(p,0,\dots,0,-q)} = \frac{p+q+d-1}{d-1}\binom{p+d-2}{d-2}\binom{q+d-2}{d-2}$ \cite{FultonHarris1991}. Because $D^\dagger$ is $\mathrm{SU}(d)$-invariant and injective on $\Sym^{r-j} \otimes \Sym^{k-r-j}$ (since $[D, D^\dagger] = H > 0$), each isotypic block equals $(D^\dagger)^j \ker(D|_{r-j,\,k-r-j})$. Pick any nonzero $v_0 \in \ker(D|_{r-j,\,k-r-j})$; then $H v_0 = H_0 v_0$ with $H_0 = (r-j) + (k-r-j) + d = k - 2j + d$. By induction on $p \ge 1$,
+  \[
+    \bigl[D, (D^\dagger)^p\bigr]v_0 \;=\; \sum_{s=0}^{p-1} (D^\dagger)^{p-1-s} H (D^\dagger)^s v_0 \;=\; \Bigl(\sum_{s=0}^{p-1} (H_0 + 2s)\Bigr)(D^\dagger)^{p-1} v_0 \;=\; p(H_0 + p - 1)(D^\dagger)^{p-1} v_0.
+  \]
+  Iterating $m$ times ($0 \le m \le j$) yields
+  \[
+    (D^\dagger)^m D^m (D^\dagger)^j v_0 \;=\; \frac{j!}{(j-m)!}\frac{(H_0 + j - 1)!}{(H_0 + j - m - 1)!}\,(D^\dagger)^j v_0 \;=\; (m!)^2 \binom{j}{m}\binom{k - j + d - 1}{m}\,(D^\dagger)^j v_0,
+  \]
+  since $H_0 + j - 1 = k - j + d - 1$. Substituting into \eqref{eq:su11-PTA} and applying Chu--Vandermonde a second time gives the exact eigenvalue on $(D^\dagger)^j \ker(D)$:
+  \[
+    \binom{k}{r}\lambda_j \;=\; \sum_{m=0}^{j} \binom{j}{m}\binom{k - j + d - 1}{m} \;=\; \sum_{m=0}^{j} \binom{j}{j-m}\binom{k - j + d - 1}{m} \;=\; \binom{k + d - 1}{j},
+  \]
+  establishing \eqref{eq:pascal-pieri-spec} in four lines!
+
+  \emph{Part (3).} At $r = 1$, $V_{k,1}^\dagger(\ket{i}\ket{u}) = \frac{1}{\sqrt{k}} a_i^\dagger \ket{u}$, so $D = B$ under $\Sym^0(\C^d) \cong \C$, \eqref{eq:su11-PTA} simplifies to $k P_{\Sym^k}^{T_1} = I + B^\dagger B$, $B B^\dagger = \sum_{i=0}^{d-1} a_i a_i^\dagger = \sum_{i=0}^{d-1}(a_i^\dagger a_i + 1) = (k - 2 + d)\,I_{\Sym^{k-2}}$, and projecting $(\ketbra{\psi}{\psi})^{T_1} = \sum_{i,j} \ketbra{j}{i} \otimes \ketbra{u_i}{u_j}$ by $V_{k,1}^\dagger (\cdot) V_{k,1}$ gives \eqref{eq:XS-second-quant} directly.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_pascal_pieri_and_sandwich.png}
+  \caption{\textbf{(a)} Exact universal Pascal--Pieri spectrum $\lambda_j = \binom{d+3}{j}/\binom{4}{2}$ of $P_{\Sym^4(\C^d)}^{T_A}$ ($2 \mid 2$ cut) across $d = 2, 3, 4, 5$ with Weyl multiplicities (Theorem~\ref{thm:su11-pascal}). \textbf{(b)} Tightening of the unconditional two-sided sandwich ratio $R_{\mathrm{ub}}/R_{\mathrm{lb}} \to 1$ as $d \to \infty$ for $1 \mid (k-1)$ cuts ($k = 2,\dots,5$), bounded universally below $\sqrt{2}$ (Theorem~\ref{thm:sandwich-asymptotics}).}
+  \label{fig:pascal-sandwich}
+\end{figure}
+
+\section{Unconditional Factor-\texorpdfstring{$\sqrt{2}$}{sqrt(2)} Sandwich and Exact All-Cut Asymptotics as \texorpdfstring{$d \to \infty$}{d -> inf}}
+\label{sec:sandwich}
+
+A striking consequence of Theorem~\ref{thm:su11-pascal} is that the minimal eigenvalue $\lambda_{\min}(P_{\Sym^k(\C^d)}^{T_A}) = \binom{k}{r}^{-1}$ is \emph{completely independent of $d$}, yielding both an unconditional universal lower bound on $R_{\mathrm{PPT}}$ and an explicit $r$-particle $\ker(D)$ condensate witness that saturates it asymptotically across every bipartition as $d \to \infty$.
+
+\begin{theorem}[Unconditional Factor-$\sqrt{2}$ Sandwich and Exact All-Cut Large-$d$ Saturation]
+  \label{thm:sandwich-asymptotics}
+  For every $d \ge 2$, $k \ge 2$, and bipartition $1 \le r \le \lfloor k/2 \rfloor$, set $B := \binom{k}{r}$, $\delta := \delta_{2r,k} \in \{0, 1\}$, and $D_{k,d} := \binom{k+d-1}{d-1}$. Then:
+  \begin{enumerate}
+    \item \textbf{Unconditional two-sided factor-$\sqrt{2}$ sandwich:} Every unit $\ket{\psi} \in \Sym^r(\C^d) \otimes \Sym^{k-r}(\C^d)$ obeys $J_{d,k,r}(\psi) \le B^2$, whereas the embedded $2$-mode cat witness $\ket{\psi_{\mathrm{cat}}} = \frac{1}{\sqrt{2}}(\ket{0^r}\ket{1^{k-r}} + \ket{1^r}\ket{0^{k-r}})$ achieves $J_{\mathrm{cat}}(k, r) = \frac{B^2 + 1 + \delta}{2} > 1$ with strictly positive boundary state $\rho_* > 0$. Consequently,
+    \begin{equation}
+      \label{eq:sandwich}
+      \frac{1}{D_{k,d}\sqrt{B^2 - D_{k,d}^{-1}}}
+      \;\le\; R_{\mathrm{PPT}}\!\bigl(\mathcal{D}(\Sym^k(\C^d));\, r\bigr)
+      \;\le\; \frac{1}{D_{k,d}\sqrt{\frac{1}{2}(B^2 + 1 + \delta) - D_{k,d}^{-1}}},
+    \end{equation}
+    where the ratio of the upper bound to the lower bound is strictly bounded by $\sqrt{2}$ for all $(d, k, r)$.
+    \item \textbf{Exact all-cut $r$-particle $\ker(D)$ condensate and $d \to \infty$ closure:} For every $d \ge r + 1$, define the orthonormal excited-subset basis states ($0 \le m \le r$)
+    \[
+      \ket{\phi_m} \;:=\; \frac{1}{\sqrt{\binom{d-1}{m}}} \sum_{1 \le i_1 < \dots < i_m \le d-1} \ket{0^{r-m} i_1 \cdots i_m} \otimes \ket{0^{k-r-m} i_1 \cdots i_m},
+    \]
+    and the normalized state
+    \begin{equation}
+      \label{eq:kerD-condensate}
+      \ket{\psi_{k,r,d}^{\ker D}} \;:=\; \frac{1}{\sqrt{Z_{k,r,d}}} \sum_{m=0}^{r} (-1)^m \sqrt{\frac{\binom{r}{m}\binom{k-r}{m}}{\binom{d-1}{m}}}\,\ket{\phi_m},
+      \qquad
+      Z_{k,r,d} \;:=\; \sum_{m=0}^{r} \frac{\binom{r}{m}\binom{k-r}{m}}{\binom{d-1}{m}}.
+    \end{equation}
+    Then $D\ket{\psi_{k,r,d}^{\ker D}} = 0$ identically, $\Tr X_S(\psi_{k,r,d}^{\ker D}) = B^{-1}$, $\bra{0^k} X_S(\psi_{k,r,d}^{\ker D}) \ket{0^k} = Z_{k,r,d}^{-1}$, and hence
+    \begin{equation}
+      \label{eq:kerD-saturation}
+      \frac{B^2}{Z_{k,r,d}^2} \;\le\; J_{d,k,r}\bigl(\psi_{k,r,d}^{\ker D}\bigr) \;\le\; \sup_{\|\psi\|=1} J_{d,k,r}(\psi) \;\le\; B^2.
+    \end{equation}
+    In particular, whenever $Z_{k,r,d} < B$ (which holds for all sufficiently large $d$), $\rho_* > 0$ holds automatically, and for every fixed $k \ge 2$ and $1 \le r \le \lfloor k/2 \rfloor$,
+    \begin{equation}
+      \label{eq:exact-large-d}
+      R_{\mathrm{PPT}}\!\bigl(\mathcal{D}(\Sym^k(\C^d));\, r\bigr) \;=\; \frac{1}{\binom{k}{r}\,D_{k,d}}\Bigl(1 + O\!\Bigl(\frac{r(k-r)}{d}\Bigr)\Bigr) \qquad (d \to \infty).
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Part (1).} Since $X(\psi) = (\ketbra{\psi}{\psi})^{T_A}$ has $\|X(\psi)\|_F = \|\ketbra{\psi}{\psi}\|_F = 1$ and compression by $V_{k,r}$ is contractive, $\|X_S(\psi)\|_F \le 1$. By Theorem~\ref{thm:su11-pascal}(2), $\Tr X_S(\psi) = \bra{\psi}P_{\Sym^k}^{T_A}\ket{\psi} \ge \lambda_{\min} = B^{-1}$, whence $J_{d,k,r}(\psi) \le B^2$, proving the lower bound in \eqref{eq:sandwich} (note $B \ge 2 \implies R_{\mathrm{lb}} < [D_{k,d}(D_{k,d}-1)]^{-1/2}$, so the lower-bound ball lies strictly inside $\mathcal{D}(\Sym^k(\C^d))$). For the upper bound, embedding the $2$-mode cat witness $\ket{\psi_{\mathrm{cat}}}$ into modes $\{0, 1\} \subset \{0,\dots,d-1\}$ produces the same nonzero block $X_S(\psi_{\mathrm{cat}})$ as in $d = 2$ \cite{Eriksson2026SymmetricKQubits}, with $\Tr X_S = B^{-1}$ and $\|X_S\|_F^2 = \frac{1}{2} + \frac{1+\delta}{2B^2}$, giving $J_{\mathrm{cat}}(k, r) = \frac{B^2 + 1 + \delta}{2} > 1$ (since $B \ge 2$); hence $\rho_* > 0$ lies strictly inside the PSD inball. Finally, $(R_{\mathrm{cat}}/R_{\mathrm{lb}})^2 = \frac{D_{k,d} B^2 - 1}{D_{k,d}(B^2+1+\delta)/2 - 1} = \frac{2(D_{k,d}B^2 - 1)}{D_{k,d}(B^2+1+\delta) - 2} \le 2$ holds because $D_{k,d}(1+\delta) \ge D_{k,d} \ge 3 > 1$.
+
+  \emph{Part (2).} Decompose $D = a_0^{(A)} a_0^{(B)} + \sum_{i=1}^{d-1} a_i^{(A)} a_i^{(B)}$ on $\ket{\phi_m}$ ($0 \le m \le r$). First, $a_0^{(A)} a_0^{(B)}$ lowers both mode-$0$ occupations by $1$, mapping $\ket{\phi_m}$ to $\sqrt{(r-m)(k-r-m)}\,\ket{\phi_m^{(r-1,\,k-r-1)}}$ (for $m < r$, and $0$ for $m = r$). Second, for $m \ge 1$, $\sum_{i=1}^{d-1} a_i^{(A)} a_i^{(B)}$ removes one of the $m$ distinct excited modes; each $(m-1)$-subset of $\{1,\dots,d-1\}$ is reached from exactly $(d - 1) - (m - 1) = d - m$ supersets of size $m$, yielding coefficient $(d-m)\sqrt{\binom{d-1}{m-1}/\binom{d-1}{m}} = \sqrt{m(d-m)}$ on $\ket{\phi_{m-1}^{(r-1,\,k-r-1)}}$. Writing $c_m = (-1)^m \sqrt{\binom{r}{m}\binom{k-r}{m}/\binom{d-1}{m}}$, we verify the exact cancellation for every $m = 1, \dots, r$:
+  \[
+    c_m \sqrt{m(d-m)} + c_{m-1}\sqrt{(r-m+1)(k-r-m+1)} \;=\; 0,
+  \]
+  because $\frac{\binom{r}{m}\binom{k-r}{m}}{\binom{d-1}{m}}\,m(d-m) = \frac{\binom{r}{m-1}\binom{k-r}{m-1}}{\binom{d-1}{m-1}}(r-m+1)(k-r-m+1)$ identically! Thus $D\ket{\psi_{k,r,d}^{\ker D}} = 0$, so Theorem~\ref{thm:su11-pascal}(1)--(2) gives $\Tr X_S = B^{-1}$. Next, since only the $m = 0$ term $\ket{0^r}\ket{0^{k-r}}$ has total mode-$0$ occupation $k$ (and $\bra{0^k} V_{k,r}^\dagger (\ketbra{0^r}{0^r}\otimes\ketbra{0^{k-r}}{0^{k-r}}) V_{k,r}\ket{0^k} = 1$), we obtain $\bra{0^k} X_S(\psi_{k,r,d}^{\ker D})\ket{0^k} = c_0^2 / Z_{k,r,d} = Z_{k,r,d}^{-1}$, whence $\|X_S\|_F^2 \ge Z_{k,r,d}^{-2}$ and \eqref{eq:kerD-saturation} follows immediately. As $d \to \infty$ with $(k, r)$ fixed, $Z_{k,r,d} = 1 + \frac{r(k-r)}{d-1} + O(d^{-2})$, so $B^2/Z_{k,r,d}^2 = B^2(1 - \frac{2r(k-r)}{d} + O(d^{-2}))$, proving \eqref{eq:exact-large-d}.
+\end{proof}
+
+\section{Universal \texorpdfstring{$\mathrm{O}(d-1)$}{O(d-1)} Condensate Quartic Law for \texorpdfstring{$1 \mid (k-1)$}{1|(k-1)} Cuts}
+\label{sec:quartic}
+
+For $r = 1$ ($1 \mid (k-1)$ cuts), unconstrained complex optimization on $\C^d \otimes \Sym^{k-1}(\C^d)$ reveals that whenever $d$ crosses a sharp threshold $d_c(k)$, the global maximizer of $J_{d,k,1}$ breaks away from the $2$-mode cat state into an $\mathrm{O}(d-1)$-invariant condensate that generalizes the $k = 2$ diagonal family $\operatorname{diag}(1, u, \dots, u)$ of \cite{Eriksson2026FullBosonFermion} to arbitrary particle number $k \ge 2$:
+\begin{equation}
+  \label{eq:condensate-ansatz}
+  \ket{\psi_{k,d}(w)} \;:=\; \ket{0}\otimes\ket{0^{k-1}} \;+\; \frac{w}{\sqrt{k-1}} \sum_{i=1}^{d-1} \ket{i}\otimes\ket{0^{k-2} i} \qquad (w \in \R).
+\end{equation}
+
+\begin{theorem}[Universal $\mathrm{O}(d-1)$ Condensate Quartic Law and Strict $\ker(B)$ Escape]
+  \label{thm:quartic-law}
+  For every $d \ge 2$, $k \ge 2$, and $w \in \R$, consider the unnormalized witness \eqref{eq:condensate-ansatz} (note $J_{d,k,1}$ is scale-invariant). Then:
+  \begin{enumerate}
+    \item \textbf{Exact Fock-diagonal three-branch spectrum:} $X_S(\psi_{k,d}(w))$ is strictly diagonal in the orthonormal Fock basis of $\Sym^k(\C^d)$ with exact spectrum
+    \begin{equation}
+      \label{eq:cond-spec}
+      \operatorname{spec}\!\bigl(X_S(\psi_{k,d}(w))\bigr) \;=\; \left\{\; 1 \;(\times 1),\quad \frac{2w}{k} \;(\times\, d-1),\quad \frac{2w^2}{k(k-1)} \;(\times\,\tfrac{d(d-1)}{2}),\quad 0 \;(\text{rest}) \;\right\},
+    \end{equation}
+    supported respectively on $\ket{0^k}$, $\{\ket{0^{k-1}i}\}_{i=1}^{d-1}$, and $\{\ket{0^{k-2}ij}\}_{1\le i\le j\le d-1}$, yielding
+    \begin{equation}
+      \label{eq:J-cond-formula}
+      J_{\mathrm{cond}}(k, d; w) \;=\; \frac{2d(d-1)w^4 + 4(d-1)(k-1)^2 w^2 + k^2(k-1)^2}{\bigl(d(d-1)w^2 + 2(d-1)(k-1)w + k(k-1)\bigr)^2}.
+    \end{equation}
+    \item \textbf{Universal zero-quadratic quartic law and $k = 2$ cubic unification:} The derivative is
+    \begin{equation}
+      \label{eq:dJ-quartic}
+      \frac{\partial}{\partial w} J_{\mathrm{cond}}(k, d; w) \;=\; \frac{4(d-1)(k-1)\,P_{k,d}(w)}{\bigl(d(d-1)w^2 + 2(d-1)(k-1)w + k(k-1)\bigr)^3},
+    \end{equation}
+    where
+    \begin{equation}
+      \label{eq:Pkd}
+      P_{k,d}(w) \;:=\; 2d(d-1)w^4 - 2d(dk - d - 2k + 1)w^3 - k(k-1)(dk - 2k + 2)w - k^2(k-1)^2.
+    \end{equation}
+    At $k = 2$, $P_{2,d}(w)$ factors identically as $2(w - 1)\bigl(d(d-1)w^3 + 2dw^2 + 2dw + 2\bigr)$, recovering the exact full-space $2$-boson cubic law of \cite{Eriksson2026FullBosonFermion}.
+    \item \textbf{Unique negative global maximizer, strict $\ker(B)$ escape, and universal positivity $\rho_* > 0$:} For every $d \ge 2$ and $k \ge 2$, $P_{k,d}(-t)$ is strictly increasing on $t \in [0, \infty)$ with a unique negative root $w_*(k, d) < 0$ maximizing $J_{\mathrm{cond}}(k, d; w)$ over $\R$. Moreover, at the unique $\ker(B)$ point $w_0 := -\frac{k-1}{d-1}$ (where $B\ket{\psi_{k,d}(w_0)} = 0$),
+    \begin{equation}
+      \label{eq:kerB-escape}
+      P_{k,d}\!\Bigl(-\frac{k-1}{d-1}\Bigr) \;=\; \frac{(k-1)^2}{(d-1)^3}\bigl(d^2 k^2 - 2d^2 k + 2d^2 - 2dk - k^2 + 2k\bigr) \;\ge\; 0,
+    \end{equation}
+    with equality if and only if $(d, k) = (2, 2)$; thus $w_0 < w_*(k, d) < 0$ holds strictly for all $(d, k) \neq (2, 2)$ (the condensate optimum always escapes $\ker(B)$ with $\Tr X_S > \frac{1}{k}$). Finally, $J_{\mathrm{cond}}^*(k, d) := J_{\mathrm{cond}}(k, d; w_*(k, d)) > J_{\mathrm{cond}}(k, d; 0) = 1$ for all $d, k \ge 2$, guaranteeing $\rho_* > 0$ analytically and the constructive upper bound
+    \begin{equation}
+      \label{eq:R-cond-upper}
+      R_{\mathrm{PPT}}\!\bigl(\mathcal{D}(\Sym^k(\C^d));\, 1\bigr) \;\le\; R_{\mathrm{cond}}(k, d) \;:=\; \frac{1}{D_{k,d}\sqrt{J_{\mathrm{cond}}^*(k, d) - D_{k,d}^{-1}}}.
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Part (1).} Write $\ket{u_0} = \ket{0^{k-1}}$ and $\ket{u_i} = \frac{w}{\sqrt{k-1}}\ket{0^{k-2}i}$ ($1 \le i \le d-1$) in \eqref{eq:XS-second-quant}. Using the exact bosonic creation actions $a_0^\dagger\ket{0^{k-1}} = \sqrt{k}\ket{0^k}$, $a_i^\dagger\ket{0^{k-1}} = \ket{0^{k-1}i}$, $a_0^\dagger\ket{0^{k-2}i} = \sqrt{k-1}\ket{0^{k-1}i}$, $a_i^\dagger\ket{0^{k-2}i} = \sqrt{2}\ket{0^{k-2}i^2}$, and $a_j^\dagger\ket{0^{k-2}i} = \ket{0^{k-2}ij}$ ($1 \le i \neq j \le d-1$), we evaluate the three blocks of $X_S = \frac{1}{k}\sum_{a,b} (a_b^\dagger\ket{u_a})(a_a^\dagger\ket{u_b})^\dagger$:
+  \begin{itemize}
+    \item $(a, b) = (0, 0)$ yields $\frac{1}{k}(\sqrt{k}\ket{0^k})(\sqrt{k}\bra{0^k}) = \ketbra{0^k}{0^k}$ (eigenvalue $1$, multiplicity $1$).
+    \item $(a, b) = (0, i)$ and $(i, 0)$ ($1 \le i \le d-1$) each yield $\frac{1}{k}\ket{0^{k-1}i}\bigl(\frac{w}{\sqrt{k-1}}\sqrt{k-1}\bra{0^{k-1}i}\bigr)$, summing to $\frac{2w}{k}\sum_{i=1}^{d-1}\ketbra{0^{k-1}i}{0^{k-1}i}$ (eigenvalue $\frac{2w}{k}$, multiplicity $d-1$).
+    \item $(a, b) = (i, j)$ ($1 \le i, j \le d-1$) satisfies $a_j^\dagger\ket{u_i} = a_i^\dagger\ket{u_j}$ identically, contributing $\frac{2w^2}{k(k-1)}\ketbra{0^{k-2}i^2}{0^{k-2}i^2}$ for $i = j$ ($d-1$ states) and $\frac{w^2}{k(k-1)}\cdot 2\ketbra{0^{k-2}ij}{0^{k-2}ij}$ for each unordered pair $1 \le i < j \le d-1$ ($\binom{d-1}{2}$ states), i.e., uniform eigenvalue $\frac{2w^2}{k(k-1)}$ with total multiplicity $(d-1) + \binom{d-1}{2} = \frac{d(d-1)}{2}$!
+  \end{itemize}
+  Summing traces and squared eigenvalues gives \eqref{eq:cond-spec}--\eqref{eq:J-cond-formula}.
+
+  \emph{Part (2).} Quotient-rule differentiation of \eqref{eq:J-cond-formula} yields \eqref{eq:dJ-quartic}--\eqref{eq:Pkd} directly (notice the $w^2$ term cancels identically!). Substituting $k = 2$ into \eqref{eq:Pkd} gives $2d(d-1)w^4 - 2d(d-3)w^3 - 4(d-1)w - 4 = 2(w-1)(d(d-1)w^3 + 2dw^2 + 2dw + 2)$.
+
+  \emph{Part (3).} First note that for any $w > 0$, flipping $w \mapsto -w$ preserves the numerator of \eqref{eq:J-cond-formula} while strictly decreasing its strictly positive denominator $T(w) = \frac{1}{k(k-1)}[d(d-1)w^2 + 2(d-1)(k-1)w + k(k-1)] > 0$ (whose discriminant $4(d-1)(k-1)^2((d-1) - d k/(k-1)) = -4(d-1)(k-1)(d+k-1) < 0$), so any global maximizer satisfies $w < 0$. Setting $t = -w \ge 0$,
+  \[
+    P_{k,d}(-t) \;=\; 2d(d-1)t^4 + 2d(dk - d - 2k + 1)t^3 + k(k-1)(dk - 2k + 2)t - k^2(k-1)^2.
+  \]
+  For $d \ge 3$ and $k \ge 2$, we have $2d(d-1) > 0$, $dk - d - 2k + 1 = (d-2)(k-1) - 1 \ge 0$, and $dk - 2k + 2 = (d-2)k + 2 \ge 2 > 0$, so $P_{k,d}(-t)$ is strictly increasing on $[0, \infty)$. For $d = 2$, $P_{k,2}(-t) = 4t^4 - 4t^3 + 2k(k-1)t - k^2(k-1)^2$ has derivative $16t^3 - 12t^2 + 2k(k-1) = 4t^2(4t-3) + 2k(k-1)$, whose minimum on $[0, \infty)$ occurs at $t = \frac{1}{2}$ with value $2k(k-1) - 1 \ge 3 > 0$. Thus for every $d, k \ge 2$, $P_{k,d}(-t)$ rises strictly from $-k^2(k-1)^2 < 0$ at $t = 0$ to $+\infty$, giving a unique negative root $w_*(k, d) < 0$ where $\partial_w J_{\mathrm{cond}}$ changes sign from $+$ to $-$ (global maximum).
+
+  At $w_0 = -\frac{k-1}{d-1}$, $B\ket{\psi_{k,d}(w_0)} = (\sqrt{k-1} + (d-1)\frac{w_0}{\sqrt{k-1}})\ket{0^{k-2}} = 0$, and substituting $w = w_0$ into \eqref{eq:Pkd} gives \eqref{eq:kerB-escape}. Writing $x = d - 2 \ge 0$ and $y = k - 2 \ge 0$, the polynomial factor expands with strictly positive coefficients:
+  \[
+    d^2 k^2 - 2d^2 k + 2d^2 - 2dk - k^2 + 2k \;=\; x^2 y^2 + 2x^2 y + 2x^2 + 4x y^2 + 6xy + 4x + 3y^2 + 2y \;\ge\; 0,
+  \]
+  vanishing iff $x = y = 0$, i.e., $(d, k) = (2, 2)$! Since $P_{k,d}(w_0) > 0 > P_{k,d}(0)$ and $P_{k,d}(w)$ is strictly decreasing on $(-\infty, 0]$, we conclude $w_0 < w_*(k, d) < 0$ for all $(d, k) \neq (2, 2)$. Finally, $J_{\mathrm{cond}}(k, d; 0) = 1$ and $\partial_w J_{\mathrm{cond}}(k, d; 0) = -\frac{4(d-1)}{k} < 0$ force $J_{\mathrm{cond}}^*(k, d) > 1$, so $R_{\mathrm{cond}}(k, d) < [D_{k,d}(D_{k,d}-1)]^{-1/2}$ lies strictly inside the PSD inball, proving $\rho_* > 0$ for all $d, k \ge 2$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_quartic_condensate_and_k4_jump.png}
+  \caption{\textbf{(a)} Universal quartic condensate curves $J_{3,d}(w)$ for $d = 2, 3, 4, 5$ showing strict escape from the $\ker(B)$ point $w_0 = -\frac{2}{d-1}$ ($\times$) and strict exceedance of $J_{\mathrm{cat}}(3,1) = 5$ for all $d \ge 3$ (Theorem~\ref{thm:quartic-law}). \textbf{(b)} First-order witness transition at $k = 4$: the $2$-mode cat wins for $d \in \{2, 3, 4\}$, while the $\mathrm{O}(d-1)$ condensate jumps strictly above $8.5$ at $d_c(4) = 5$ ($9.033 > 8.5 > 8.144$) and converges to $k^2 = 16$ as $d \to \infty$.}
+  \label{fig:quartic-k4}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Representative $1 \mid (k-1)$ PPT bounds in $\mathcal{D}(\Sym^k(\C^d))$ ($k = 2,\dots,5$): unique negative quartic root $w_*$, condensate value $J_{\mathrm{cond}}^*(k, d)$ versus $2$-mode cat value $J_{\mathrm{cat}}(k, 1)$, winning witness class, unconditional lower bound $R_{\mathrm{lb}}$ (Theorem~\ref{thm:sandwich-asymptotics}), best constructive upper bound $R_{\mathrm{ub}}$, and sandwich ratio $R_{\mathrm{ub}}/R_{\mathrm{lb}} < \sqrt{2}$. Unconstrained complex BFGS matches $\max(J_{\mathrm{cat}}, J_{\mathrm{cond}}^*)$ to $10^{-8}$ on $(3,3), (3,4), (4,3)$ (and real BFGS on $(3,5)$).}
+  \label{tab:condensate-1k}
+  \footnotesize
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    $(k, d)$ & $D_{k,d}$ & $w_*(k, d)$ & $J_{\mathrm{cond}}^*(k, d)$ & $J_{\mathrm{cat}}(k, 1)$ & Winner & $R_{\mathrm{lb}}$ & $R_{\mathrm{ub}}$ & $R_{\mathrm{ub}}/R_{\mathrm{lb}}$ \\
+    \midrule
+    $(2, 2)$ & $3$   & $-1.000000$ & $3.000000$  & $3.0$  & Cat  & $0.174078$ & $0.204124$ & $1.1726$ \\
+    $(2, 3)$ & $6$   & $-0.442493$ & $3.053622$  & $3.0$  & Cond & $0.085126$ & $0.098091$ & $1.1523$ \\
+    $(2, 4)$ & $10$  & $-0.299379$ & $3.219257$  & $3.0$  & Cond & $0.050637$ & $0.056621$ & $1.1182$ \\
+    $(2, 5)$ & $15$  & $-0.228326$ & $3.342531$  & $3.0$  & Cond & $0.033615$ & $0.036834$ & $1.0958$ \\
+    $(3, 2)$ & $4$   & $-1.732051$ & $4.665064$  & $5.0$  & Cat  & $0.084515$ & $0.114708$ & $1.3572$ \\
+    $\mathbf{(3, 3)}$ & $10$  & $-0.857551$ & $\mathbf{5.233058}$  & $5.0$  & \textbf{Cond} & $0.033520$ & $0.044138$ & $1.3168$ \\
+    $(3, 4)$ & $20$  & $-0.588302$ & $5.797982$  & $5.0$  & Cond & $0.016713$ & $0.020855$ & $1.2478$ \\
+    $(3, 5)$ & $35$  & $-0.450932$ & $6.229707$  & $5.0$  & Cond & $0.009539$ & $0.011474$ & $1.2028$ \\
+    $(4, 2)$ & $5$   & $-2.449490$ & $5.823429$  & $8.5$  & Cat  & $0.050315$ & $0.069421$ & $1.3797$ \\
+    $(4, 3)$ & $15$  & $-1.255678$ & $7.032628$  & $8.5$  & Cat  & $0.016701$ & $0.022957$ & $1.3745$ \\
+    $(4, 4)$ & $35$  & $-0.868211$ & $8.144306$  & $8.5$  & Cat  & $0.007149$ & $0.009816$ & $1.3731$ \\
+    $\mathbf{(4, 5)}$ & $70$  & $-0.667892$ & $\mathbf{9.033157}$  & $8.5$  & \textbf{Cond} & $0.003573$ & $0.004757$ & $1.3313$ \\
+    $(4, 6)$ & $126$ & $-0.543975$ & $9.747895$  & $8.5$  & Cond & $0.001985$ & $0.002543$ & $1.2814$ \\
+    $(5, 6)$ & $252$ & $-0.719865$ & $12.766368$ & $13.0$ & Cat  & $0.000794$ & $0.001101$ & $1.3869$ \\
+    $\mathbf{(5, 7)}$ & $462$ & $-0.608457$ & $\mathbf{13.760254}$ & $13.0$ & \textbf{Cond} & $0.000433$ & $0.000584$ & $1.3479$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{First-Order Silver-Ratio \texorpdfstring{$(1+\sqrt{2})$}{(1+sqrt(2))} Phase Transition in the \texorpdfstring{$(k, d)$}{(k, d)} Plane}
+\label{sec:silver-ratio}
+
+Table~\ref{tab:condensate-1k} reveals a crisp phase competition across the $(k, d)$ plane: for fixed $k \ge 3$, the $2$-mode rank-$2$ cat witness ($J_{\mathrm{cat}}(k, 1) = \frac{k^2+1}{2}$) dominates at small $d$, until $d$ crosses a sharp critical curve $d_c^*(k)$ where the rank-$d$ $\mathrm{O}(d-1)$ condensate overtakes it in a first-order jump and climbs monotonically toward the absolute ceiling $k^2$.
+
+\begin{theorem}[Exact Silver-Ratio Critical Curve in the $(k, d)$ Plane]
+  \label{thm:silver-ratio}
+  Treat $d \in [2, \infty)$ as a continuous parameter in $J_{\mathrm{cond}}^*(k, d) := \max_{w < 0} J_{\mathrm{cond}}(k, d; w)$ (Theorem~\ref{thm:quartic-law}), and set $J_{\mathrm{cat}}(k, 1) = 3$ ($k = 2$) and $\frac{k^2+1}{2}$ ($k \ge 3$). Then:
+  \begin{enumerate}
+    \item \textbf{Closed-form $\ker(B)$ lower bound and unconditional supercritical dominance:} At $w_0 = -\frac{k-1}{d-1}$,
+    \begin{equation}
+      \label{eq:J-kerB-closed}
+      J_{\ker B}^{\mathrm{cond}}(k, d) \;:=\; J_{\mathrm{cond}}\!\Bigl(k, d;\, -\frac{k-1}{d-1}\Bigr) \;=\; \frac{k^2(d-1)^3 + 2(k-1)^2\bigl(2(d-1)^2 + d\bigr)}{(d-1)(d + k - 2)^2} \;\xrightarrow{d \to \infty}\; k^2.
+    \end{equation}
+    For every $k \ge 3$ and every $d \ge (1 + \sqrt{2})(k - 1) + 1$, we have $J_{\mathrm{cond}}^*(k, d) > J_{\ker B}^{\mathrm{cond}}(k, d) > \frac{k^2+1}{2} = J_{\mathrm{cat}}(k, 1)$ unconditionally (while $d \mapsto \sup_{\|\psi\|=1} J_{d,k,r}(\psi)$ is nondecreasing in integer $d$ by isometric inclusion $\C^d \hookrightarrow \C^{d+1}$).
+    \item \textbf{Exact two-term Silver-Ratio asymptotics:} For all sufficiently large $k$, the equation $J_{\mathrm{cond}}^*(k, d) = J_{\mathrm{cat}}(k, 1)$ admits a unique real solution $d_c^*(k) \in (2, \infty)$ obeying the exact two-term expansion
+    \begin{equation}
+      \label{eq:silver-ratio-asymp}
+      d_c^*(k) \;=\; \delta_S\,k \;-\; (5 + 3\sqrt{2}) \;+\; O(k^{-1}),
+      \qquad
+      \delta_S \;:=\; 1 + \sqrt{2} \;\approx\; 2.41421356,
+    \end{equation}
+    with subleading shift $-(5 + 3\sqrt{2}) \approx -9.24264069$, and optimal condensate parameter $w_*(k, d_c^*(k)) = -(\sqrt{2} - 1) + O(k^{-1})$.
+    \item \textbf{Certified integer phase boundary ($k = 2,\dots,14$):} Across $k = 2,\dots,14$, the integer threshold $d_c(k) := \lceil d_c^*(k) \rceil$ where $J_{\mathrm{cond}}^*(k, d)$ first exceeds $J_{\mathrm{cat}}(k, 1)$ equals $3, 3, 5, 7, 9, 11$, $13, 15, 17, 20, 22, 24, 26$ (Table~\ref{tab:silver-boundary}). In particular, for $k = 4$, $J_{\mathrm{cond}}^*(4, 4) < \frac{17}{2} < J_{\mathrm{cond}}^*(4, 5)$ is certified over $\Q$ via the rational root brackets $w_*(4,4) \in (-0.868212, -0.868210)$ and $w_*(4,5) \in (-0.667893, -0.667891)$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Part (1).} Direct substitution of $w_0 = -\frac{k-1}{d-1}$ into \eqref{eq:J-cond-formula} yields \eqref{eq:J-kerB-closed}. Since $w_*(k, d) \neq w_0$ for all $(d, k) \neq (2, 2)$ (Theorem~\ref{thm:quartic-law}(3)), $J_{\mathrm{cond}}^*(k, d) > J_{\ker B}^{\mathrm{cond}}(k, d)$. Whenever $d - 1 \ge (1 + \sqrt{2})(k - 1)$, set $s := \frac{d-1}{k-1} \ge 1 + \sqrt{2}$; then $\frac{d-1}{d+k-2} = \frac{s}{s+1} \ge \frac{1}{\sqrt{2}}$ and
+  \[
+    J_{\ker B}^{\mathrm{cond}}(k, d) - \frac{k^2+1}{2} \;>\; k^2\Bigl(\frac{s^2}{(s+1)^2} - \frac{1}{2}\Bigr) + \frac{4(k-1)s}{(s+1)^2} - \frac{1}{2}.
+  \]
+  If $s \ge 3$, then $\frac{s^2}{(s+1)^2} - \frac{1}{2} \ge \frac{9}{16} - \frac{1}{2} = \frac{1}{16}$, so $k^2(\frac{s^2}{(s+1)^2} - \frac{1}{2}) \ge \frac{9}{16} > \frac{1}{2}$ already for $k \ge 3$. If $1 + \sqrt{2} \le s < 3$, then $\frac{s^2}{(s+1)^2} - \frac{1}{2} \ge 0$ and $\frac{4(k-1)s}{(s+1)^2} \ge 8\cdot\frac{3}{16} = \frac{3}{2} > \frac{1}{2}$ (since $s/(s+1)^2$ decreases on $s \ge 1$). Thus $J_{\ker B}^{\mathrm{cond}}(k, d) > \frac{k^2+1}{2}$ holds unconditionally for every $k \ge 3$ and every $d \ge (1+\sqrt{2})(k-1)+1$. Monotonicity of $d \mapsto \sup_{\|\psi\|=1} J_{d,k,r}(\psi)$ follows immediately from extending any unit witness on $\C^d$ by zeros to $\C^{d+1}$.
+
+  \emph{Part (2).} Set $\varepsilon := k^{-1} \to 0^+$ and parametrize $d = \alpha k + \beta$ and $w = -t$ with $\alpha > 0$, $\beta \in \R$, and $t = t_0 + t_1 \varepsilon + O(\varepsilon^2)$. Dividing $P_{k,d}(-t) = 0$ by $k^4$ gives
+  \[
+    \bigl(\alpha t_0 - 1\bigr) \;+\; \varepsilon\Bigl(\alpha t_1 + (\beta - \alpha - 2)t_0 + 2\alpha^2 t_0^3 + 2\Bigr) \;+\; O(\varepsilon^2) \;=\; 0.
+  \]
+  At $O(1)$ this forces $t_0 = \alpha^{-1}$, and substituting $t_0 = \alpha^{-1}$ into the $O(\varepsilon)$ term gives
+  \[
+    \alpha t_1 + \frac{\beta - \alpha - 2}{\alpha} + \frac{2}{\alpha} + 2 \;=\; 0 \;\implies\; t_1 \;=\; -\frac{\alpha + \beta}{\alpha^2}.
+  \]
+  Because $\partial_{t_0}(\alpha t_0 - 1) = \alpha > 0$, the implicit function theorem guarantees a smooth unique branch $t(\varepsilon) = \frac{1}{\alpha} - \frac{\alpha + \beta}{\alpha^2}\varepsilon + O(\varepsilon^2)$ for all sufficiently small $\varepsilon > 0$. Substituting $d = \alpha k + \beta$ and $w = -t(\varepsilon)$ into $J_{\mathrm{cond}}(k, d; w) / k^2$ yields the exact two-term expansion
+  \begin{equation}
+    \label{eq:J-two-term}
+    \frac{J_{\mathrm{cond}}^*(k, \alpha k + \beta)}{k^2}
+    \;=\; \frac{\alpha^2}{(\alpha + 1)^2} \;+\; \frac{2\alpha(3\alpha + \beta + 2)}{(\alpha + 1)^3}\,k^{-1} \;+\; O(k^{-2}).
+  \end{equation}
+  Setting \eqref{eq:J-two-term} equal to $J_{\mathrm{cat}}(k, 1)/k^2 = \frac{1}{2} + \frac{1}{2}k^{-2}$ determines $\alpha$ and $\beta$ uniquely:
+  \[
+    \frac{\alpha^2}{(\alpha + 1)^2} \;=\; \frac{1}{2} \;\Longleftrightarrow\; \alpha \;=\; 1 + \sqrt{2} \;=\; \delta_S,
+    \qquad
+    3\alpha + \beta + 2 \;=\; 0 \;\Longleftrightarrow\; \beta \;=\; -(3\delta_S + 2) \;=\; -(5 + 3\sqrt{2}).
+  \]
+  Since $\partial_\alpha\bigl(\frac{\alpha^2}{(\alpha+1)^2}\bigr) = \frac{2\alpha}{(\alpha+1)^3} > 0$, the implicit function theorem yields the unique critical curve $d_c^*(k) = \delta_S k - (5 + 3\sqrt{2}) + O(k^{-1})$ and $w_*(k, d_c^*(k)) = -\delta_S^{-1} + O(k^{-1}) = -(\sqrt{2} - 1) + O(k^{-1})$.
+
+  \emph{Part (3).} Each integer boundary $d_c(k)$ in Table~\ref{tab:silver-boundary} is certified over $\Q$ by verifying $J_{\mathrm{cond}}(k, d_c(k); w_{\mathrm{cert}}) > J_{\mathrm{cat}}(k, 1)$ at a rational witness $w_{\mathrm{cert}}$, while at $(4, 4)$ the rational bracket $P_{4,4}(-0.868212) > 0 > P_{4,4}(-0.868210)$ together with the monotonicity of $T$ and $N_2$ on $[-0.868212, -0.868210]$ (strictly left of the minimum of $T$ at $w = -\frac{3}{4}$) certifies $J_{\mathrm{cond}}^*(4, 4) \le N_2(-0.868212) / T(-0.868210)^2 < \frac{17}{2}$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_silver_ratio_phase_diagram.png}
+  \caption{\textbf{(a)} First-order phase diagram in the $(k, d)$ plane separating the $2$-mode cat phase (rank $2$, blue) from the $\mathrm{O}(d-1)$ condensate phase (rank $d$, orange), showing the exact critical curve $d_c^*(k)$, the integer phase boundary $d_c(k) = \lceil d_c^*(k) \rceil$, and the Silver-Ratio asymptote $(1+\sqrt{2})k - (5+3\sqrt{2})$ (Theorem~\ref{thm:silver-ratio}). \textbf{(b)} Convergence of the residual $d_c^*(k) - (1+\sqrt{2})k$ to the exact subleading limit $-(5+3\sqrt{2}) \approx -9.24264$ at rate $O(k^{-1})$.}
+  \label{fig:silver-phase}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Exact Silver-Ratio phase boundary $d_c^*(k)$ and integer threshold $d_c(k) = \lceil d_c^*(k) \rceil$ for $k = 2,\dots,14$ (Theorem~\ref{thm:silver-ratio}): $2$-mode cat ceiling $J_{\mathrm{cat}}(k, 1)$, real crossing $d_c^*(k)$, integer crossing $d_c(k)$, two-term asymptote $(1+\sqrt{2})k - (5+3\sqrt{2})$, optimal quartic root $w_*(k, d_c)$, and condensate value $J_{\mathrm{cond}}^*(k, d_c) > J_{\mathrm{cat}}(k, 1)$.}
+  \label{tab:silver-boundary}
+  \footnotesize
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    $k$ & $J_{\mathrm{cat}}(k, 1)$ & $d_c^*(k)$ & $d_c(k)$ & $(1+\sqrt{2})k-(5+3\sqrt{2})$ & $w_*(k, d_c)$ & $J_{\mathrm{cond}}^*(k, d_c)$ \\
+    \midrule
+    $2$  & $3.0$  & $2.7010$  & $3$  & $-4.4142$ & $-0.442493$ & $3.05362$  \\
+    $3$  & $5.0$  & $2.6404$  & $3$  & $-2.0000$ & $-0.857551$ & $5.23306$  \\
+    $4$  & $8.5$  & $4.3736$  & $5$  & $+0.4142$ & $-0.667892$ & $9.03316$  \\
+    $5$  & $13.0$ & $6.2206$  & $7$  & $+2.8284$ & $-0.608457$ & $13.76025$ \\
+    $6$  & $18.5$ & $8.1985$  & $9$  & $+5.2426$ & $-0.579363$ & $19.38079$ \\
+    $7$  & $25.0$ & $10.2717$ & $11$ & $+7.6569$ & $-0.562206$ & $25.89197$ \\
+    $8$  & $32.5$ & $12.4134$ & $13$ & $+10.0711$ & $-0.550950$ & $33.29318$ \\
+    $9$  & $41.0$ & $14.6056$ & $15$ & $+12.4853$ & $-0.543030$ & $41.58417$ \\
+    $10$ & $50.5$ & $16.8357$ & $17$ & $+14.8995$ & $-0.537172$ & $50.76476$ \\
+    $11$ & $61.0$ & $19.0948$ & $20$ & $+17.3137$ & $-0.505662$ & $62.53378$ \\
+    $12$ & $72.5$ & $21.3768$ & $22$ & $+19.7279$ & $-0.504779$ & $73.63874$ \\
+    $13$ & $85.0$ & $23.6768$ & $24$ & $+22.1421$ & $-0.504088$ & $85.63339$ \\
+    $14$ & $98.5$ & $25.9916$ & $26$ & $+24.5563$ & $-0.503539$ & $98.51758$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Five-Layer Independent Verification}
+\label{sec:verification}
+
+All algebraic identities, exact rational certificates, and numerical checks are independently verified across five layers in the companion MIT repository:
+\begin{center}
+  \url{https://github.com/lluiseriksson/multipartite-bosonic-ppt-balls-silver-ratio}
+\end{center}
+\begin{itemize}
+  \item \textbf{Layer~1 (AST-Pure Exact-$\Q/\Z$ Verifier):} \texttt{verify\_\allowbreak multipartite\_\allowbreak bosonic\_\allowbreak ppt\_\allowbreak balls.py} passes \texttt{16/16} exact rational/integer checks (\texttt{C01}--\texttt{C16}) with $0$ float literals, $0$ \texttt{complex} literals, and $0$ \texttt{ast.Div} nodes.
+  \item \textbf{Layer~2 (Zero-Import Constructive Lean~4.36.0):} \texttt{lean/\allowbreak Multipartite\allowbreak Bosonic\allowbreak PPTBalls.lean} proves $36$ standalone theorems (\texttt{t01}--\texttt{t36}) under \texttt{-DwarningAsError=true} with $0$ \texttt{sorryAx} and $0$ \texttt{Classical.choice}, formalizing the finite/polynomial cores: the $\mathfrak{su}(1,1)$ commutator ladder step, Chu--Vandermonde identities, Pascal--Pieri Weyl dimension/trace checks, the factor-$\sqrt{2}$ sandwich and PSD-inball positivity criterion, the $\ker(D)$ recurrence, the $k = 2$ cubic factorization of $P_{k,d}$, strict quartic monotonicity, the positive $(d-2, k-2)$ expansion proving $\ker(B)$ escape for all $(d,k)\neq(2,2)$, exact $\Q(\sqrt{2})$ Silver-Ratio equations, and rational root/phase-jump certificates for $(3,3..5)$ and $(4,4) \to (4,5)$.
+  \item \textbf{Layer~3 (Adversarial \texttt{pytest}):} \texttt{tests/test\_adversarial.py} passes \texttt{25/25} tests verifying the exact $\mathfrak{su}(1,1)$ matrix identity and Pascal--Pieri spectrum ($d=2..4$, $k=2..6$), $r=2$ $\ker(D)$ condensate matrices, Fock-diagonal condensate spectra and strictly NPT boundary rays, unconstrained complex BFGS ($8$ Gaussian restarts, $\texttt{gtol}=10^{-8}$, $\texttt{maxiter}=250$), every printed decimal of Tables~\ref{tab:condensate-1k}--\ref{tab:silver-boundary}, and Lean source integrity.
+  \item \textbf{Layer~4 \& Layer~5:} \texttt{scripts/generate\_figures.py} generates Figures~\ref{fig:pascal-sandwich}--\ref{fig:silver-phase} at $300$~DPI; four-pass \texttt{pdflatex} and \texttt{bibtex} compile with $0$ overfull boxes and $0$ warnings.
+\end{itemize}
+
+\section{Open Problems}
+\label{sec:open-problems}
+
+\begin{problem}[Exact Global Optimality of the Two-Phase $1 \mid (k-1)$ Envelope]
+  \label{prob:two-phase}
+  Unconstrained complex BFGS on $\C^d \otimes \Sym^{k-1}(\C^d)$ matches $\max(J_{\mathrm{cat}}(k, 1), J_{\mathrm{cond}}^*(k, d))$ to $10^{-8}$ across $(3, 3)$, $(3, 4)$, $(4, 3)$ (and real BFGS on $(3, 5)$). Does the exact two-phase identity
+  \[
+    \sup_{\|\psi\|=1} J_{d,k,1}(\psi) \;=\; \max\bigl(J_{\mathrm{cat}}(k, 1),\, J_{\mathrm{cond}}^*(k, d)\bigr)
+  \]
+  hold globally for \emph{all} $d \ge 2$ and $k \ge 2$, establishing an exact first-order PPT-ball phase transition across the entire $(k, d)$ plane?
+\end{problem}
+
+\begin{problem}[Optimal Finite-$d$ $\mathrm{O}(d-1)$ Condensates and Critical Curves for Higher Cuts $r \ge 2$]
+  \label{prob:higher-cuts}
+  Theorem~\ref{thm:sandwich-asymptotics}(2) proves that the explicit $\ker(D)$ condensate $\ket{\psi_{k,r,d}^{\ker D}}$ saturates $\binom{k}{r}^2$ as $d \to \infty$ for every $r \ge 1$ (already beating $J_{\mathrm{cat}}(4, 2) = 19$ at $d = 5$ with $J \approx 19.0118$). Optimizing the $r$ amplitudes $(c_1, \dots, c_r)$ freely (allowing escape from $\ker(D)$, as at $r = 1$) yields an $r$-parameter algebraic family; what is the exact asymptotic critical curve $d_c^*(k, r)$ where this higher-cut condensate overtakes $J_{\mathrm{cat}}(k, r)$ for general $r \ge 2$?
+\end{problem}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

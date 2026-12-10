@@ -1,0 +1,11 @@
+{
+  "summary": "16/16 CHECKS PASSED",
+  "files": {
+    "verify_multipartite_bosonic_ppt_balls.py": "458f0db494d8e39011c8cbf8a067bda7c27e447009c07d470bd2ba8e3ef762f3",
+    "lean/MultipartiteBosonicPPTBalls.lean": "b9b497b6948eeae894b4b4e07abb11a1a100df2e9398c998bb6fa8d24367a5ec",
+    "tests/test_adversarial.py": "6295624f691e538da3c332a07f00ee3525385e5a7a925a059154665a11afc3a4",
+    "scripts/generate_figures.py": "2038cc0c56def5f0db09677c9f803e16ea6e3f5a53436c7689581dd8db78a682",
+    "paper/main.tex": "8d1dddb46381fd83ddc38bbc460fcf4cc64a51ffa49d333c68e694530ebddd62",
+    "paper/references.bib": "86cb2aa0a28b78ada2911cf9402013deb423a41abca77d99f081c30a10017dab"
+  }
+}
